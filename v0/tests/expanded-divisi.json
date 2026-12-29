@@ -1,0 +1,114 @@
+{
+  "scoreSha256": "76ceb607a0e4087b1eb34d0d8bc2448f634fe180ce9cfd58a74c78caeaea9e88",
+  "ticksPerQuarter": 6,
+  "language": "cmn",
+  "vocalParts": {
+    "tenor-a": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 1,
+        "layer": 1
+      },
+      "basis": "score"
+    },
+    "tenor-b": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 1,
+        "layer": 2
+      },
+      "basis": "score",
+      "passages": [
+        {
+          "from": {
+            "measure": 1
+          },
+          "until": {
+            "measure": 2
+          },
+          "visits": "all",
+          "basis": "editor",
+          "rest": true
+        }
+      ]
+    },
+    "bass-a": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 2,
+        "layer": 1,
+        "chord": "highest"
+      },
+      "basis": "score"
+    },
+    "bass-b": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 2,
+        "layer": 1,
+        "chord": "lowest"
+      },
+      "basis": "score"
+    }
+  },
+  "routes": {
+    "route-a": {
+      "vocalPart": "tenor-a",
+      "basis": "score"
+    },
+    "route-b": {
+      "vocalPart": "tenor-b",
+      "basis": "score"
+    },
+    "route-c": {
+      "vocalPart": "bass-a",
+      "basis": "score"
+    },
+    "route-d": {
+      "vocalPart": "bass-b",
+      "basis": "score"
+    }
+  },
+  "decisions": [
+    {
+      "id": "sea",
+      "about": "reading",
+      "where": [
+        {
+          "part": "P1",
+          "staff": 1,
+          "layer": 1,
+          "measure": 2,
+          "at": 0,
+          "visits": [
+            3
+          ]
+        }
+      ],
+      "status": "confirmed",
+      "value": "hǎi",
+      "basis": "marking"
+    },
+    {
+      "id": "wu",
+      "about": "lang",
+      "where": [
+        {
+          "part": "P1",
+          "staff": 2,
+          "layer": 1,
+          "measure": 2,
+          "at": 0,
+          "visits": "all"
+        }
+      ],
+      "routes": [
+        "route-c",
+        "route-d"
+      ],
+      "status": "confirmed",
+      "value": "zxx",
+      "basis": "editor"
+    }
+  ]
+}

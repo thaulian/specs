@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Local library and packages created while trying the examples
+/v0/library/
+/v0/*.thaulian

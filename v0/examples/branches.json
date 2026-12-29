@@ -1,0 +1,17 @@
+{
+  "format": "thaulian.vocal-lines/v0.1",
+  "ticksPerQuarter": 4,
+  "measures": [{"source":"intro","visit":1,"ticks":16}],
+  "vocalLines": {
+    "upper": {
+      "groups": [{"at":0,"group":"choir"}],
+      "notes": [{"at":0,"ticks":4,"pitch":65},{"at":8,"ticks":4,"pitch":67},{"at":12,"ticks":4,"pitch":69}],
+      "syllables": [{"text":"La","lang":"it","notes":1},{"text":"La","lang":"it","notes":2}]
+    },
+    "lower": {
+      "groups": [{"at":0,"group":"choir"},{"at":2,"group":"other"},{"at":6,"group":"choir"},{"at":12,"group":"other"}],
+      "notes": [{"at":0,"ticks":4,"pitch":65},{"at":8,"ticks":4,"pitch":67},{"at":12,"ticks":4,"pitch":63}],
+      "syllables": [{"text":"La","lang":"it","notes":1},{"text":"La","lang":"it","notes":2}]
+    }
+  }
+}

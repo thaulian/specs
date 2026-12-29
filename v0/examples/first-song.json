@@ -1,0 +1,40 @@
+{
+  "id": "first-song",
+  "title": "風雨",
+  "languages": ["cmn"],
+  "tracks": [{"id": "demo", "label": "示範", "url": "audio/demo.opus"}],
+  "practice": {
+    "format": "thaulian.practice/v0.2",
+    "rates": [1],
+    "accompaniment": [],
+    "interludes": [],
+    "scores": [],
+    "locations": {"1-1-v1": {"1": 0}, "2-1-v1": {"1": 2}},
+    "routes": [
+      {
+        "id": "solo",
+        "label": "獨唱",
+        "phrases": [
+          {
+            "id": "wind", "at": "1-1-v1", "section": "A", "cycle": 1, "measure": 1,
+            "times": {"1": [0, 2]},
+            "words": [
+              {"text": "風", "lang": "cmn", "vocalise": false, "reading": "fēng",
+               "notes": [{"1": [0, 1]}, {"1": [1, 2]}],
+               "syllables": [{"text": "fēng", "notes": 2}],
+               "written": [{"text": "風", "syllables": 1}]}
+            ]
+          },
+          {
+            "id": "rain", "at": "2-1-v1", "section": "A", "cycle": 2, "measure": 1,
+            "times": {"1": [2, 4]},
+            "words": [
+              {"text": "雨", "lang": "cmn", "vocalise": false, "notes": [{"1": [2, 3]}], "syllables": [{"text": "雨", "notes": 1}]},
+              {"text": "雨", "lang": "cmn", "vocalise": false, "notes": [{"1": [3, 4]}], "syllables": [{"text": "雨", "notes": 1}]}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

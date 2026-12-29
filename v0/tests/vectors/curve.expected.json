@@ -1,0 +1,475 @@
+{
+ "vocal-lines.json": {
+  "format": "thaulian.vocal-lines/v0.1",
+  "ticksPerQuarter": 2,
+  "measures": [
+   {
+    "source": "1",
+    "visit": 1,
+    "ticks": 8
+   },
+   {
+    "source": "2",
+    "visit": 1,
+    "ticks": 8
+   },
+   {
+    "source": "1",
+    "visit": 2,
+    "ticks": 8
+   },
+   {
+    "source": "3",
+    "visit": 1,
+    "ticks": 8
+   }
+  ],
+  "vocalLines": {
+   "high": {
+    "notes": [
+     {
+      "at": 0,
+      "pitch": 60,
+      "ticks": 2
+     },
+     {
+      "at": 2,
+      "pitch": 62,
+      "ticks": 2
+     },
+     {
+      "at": 4,
+      "pitch": 64,
+      "ticks": 2
+     },
+     {
+      "at": 8,
+      "pitch": 67,
+      "heads": [
+       {
+        "ticks": 4
+       },
+       {
+        "ticks": 2
+       }
+      ]
+     },
+     {
+      "at": 16,
+      "pitch": 60,
+      "ticks": 2
+     },
+     {
+      "at": 18,
+      "pitch": 62,
+      "ticks": 2
+     },
+     {
+      "at": 20,
+      "pitch": 64,
+      "ticks": 2
+     },
+     {
+      "at": 24,
+      "pitch": 64,
+      "ticks": 4
+     },
+     {
+      "at": 28,
+      "pitch": 60,
+      "ticks": 4,
+      "fall": {}
+     }
+    ],
+    "syllables": [
+     {
+      "text": "風",
+      "lang": "cmn",
+      "notes": 2
+     },
+     {
+      "text": "來",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "了",
+      "lang": "cmn",
+      "reading": "liǎo",
+      "notes": 1
+     },
+     {
+      "text": "雲",
+      "lang": "cmn",
+      "notes": 2
+     },
+     {
+      "text": "去",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "呀",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "啊",
+      "lang": "cmn",
+      "notes": 1
+     }
+    ],
+    "groups": [
+     {
+      "at": 0,
+      "group": "vocal-a"
+     }
+    ]
+   },
+   "low": {
+    "notes": [
+     {
+      "at": 0,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 2,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 4,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 8,
+      "pitch": 55,
+      "ticks": 6
+     },
+     {
+      "at": 16,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 18,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 20,
+      "pitch": 48,
+      "ticks": 2
+     },
+     {
+      "at": 24,
+      "pitch": 48,
+      "ticks": 4
+     },
+     {
+      "at": 28,
+      "pitch": 48,
+      "ticks": 4,
+      "fall": {}
+     }
+    ],
+    "syllables": [
+     {
+      "text": "風",
+      "lang": "cmn",
+      "notes": 2
+     },
+     {
+      "text": "來",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "了",
+      "lang": "cmn",
+      "reading": "liǎo",
+      "notes": 1
+     },
+     {
+      "text": "雲",
+      "lang": "cmn",
+      "notes": 2
+     },
+     {
+      "text": "來",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "呀",
+      "lang": "cmn",
+      "notes": 1
+     },
+     {
+      "text": "啊",
+      "lang": "cmn",
+      "notes": 1
+     }
+    ],
+    "groups": [
+     {
+      "at": 0,
+      "group": "vocal-b"
+     }
+    ]
+   }
+  }
+ },
+ "directions.json": {
+  "format": "thaulian.directions/v0.5",
+  "tempos": [
+   {
+    "at": 0,
+    "quartersPerMinute": 80,
+    "basis": "practice",
+    "transition": {
+     "until": 32,
+     "target": 60,
+     "meanTempoAt": 0.7
+    }
+   }
+  ],
+  "rubato": [
+   {
+    "at": 0,
+    "until": 32,
+    "intensity": 2,
+    "basis": "directive"
+   }
+  ],
+  "dynamics": [
+   {
+    "at": 0,
+    "routes": [
+     "high"
+    ],
+    "level": "p",
+    "basis": "score"
+   },
+   {
+    "at": 0,
+    "until": 32,
+    "routes": [
+     "high"
+    ],
+    "basis": "score",
+    "change": "louder",
+    "curve": {
+     "target": "f",
+     "curvature": 0.3,
+     "protraction": 0.5,
+     "subNoteDynamics": true,
+     "basis": "directive"
+    }
+   }
+  ]
+ },
+ "practice-guide.json": {
+  "format": "thaulian.practice-guide/v0.3",
+  "beats": [
+   [
+    0,
+    2
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    14,
+    0
+   ],
+   [
+    16,
+    2
+   ],
+   [
+    18,
+    0
+   ],
+   [
+    20,
+    0
+   ],
+   [
+    22,
+    0
+   ],
+   [
+    24,
+    2
+   ],
+   [
+    26,
+    0
+   ],
+   [
+    28,
+    0
+   ],
+   [
+    30,
+    0
+   ]
+  ],
+  "routes": [
+   {
+    "id": "high",
+    "label": "高音組",
+    "phrases": [
+     {
+      "annotation": "兩部各唱自己的音。",
+      "id": "first",
+      "tick": 0,
+      "endMeasure": "2",
+      "words": [
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       }
+      ]
+     },
+     {
+      "id": "second",
+      "tick": 16,
+      "endMeasure": "2",
+      "words": [
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "low",
+    "label": "低音組",
+    "phrases": [
+     {
+      "annotation": "兩部各唱自己的音。",
+      "id": "first",
+      "tick": 0,
+      "endMeasure": "2",
+      "words": [
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       }
+      ]
+     },
+     {
+      "annotation": "這一遍的字還待確認。",
+      "id": "second",
+      "tick": 16,
+      "endMeasure": "2",
+      "words": [
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       },
+       {
+        "syllables": 1,
+        "vocalise": false
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "locations": [
+   {
+    "tick": 0,
+    "cycle": 1,
+    "section": "開頭",
+    "at": "1-1-v1",
+    "measure": "1",
+    "id": "first",
+    "singingGroups": [
+     [
+      "high"
+     ],
+     [
+      "low"
+     ]
+    ]
+   },
+   {
+    "tick": 16,
+    "cycle": 2,
+    "section": "再唱",
+    "at": "2-1-v1",
+    "measure": "1",
+    "id": "second"
+   }
+  ]
+ },
+ "sha256": {
+  "vocal-lines.json": "da8c81c3e03b041adc603b021b6dd402bf8b0106844c0352d1224988e30cdf8c",
+  "directions.json": "ab82492e45645adc85d4efda6edbd9e0f370d9e0d38d8874f8319eeeb208c7a3",
+  "practice-guide.json": "5b438944ee38b1d7d9a295768940b8c97b0662765923c7102734b525b0eee5d4"
+ }
+}

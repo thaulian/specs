@@ -1,0 +1,192 @@
+{
+  "format": "thaulian.authoring/v0.7",
+  "song": {
+    "title": "分部練習",
+    "languages": [
+      "cmn"
+    ]
+  },
+  "singing": {
+    "score": {
+      "scoreSha256": "76ceb607a0e4087b1eb34d0d8bc2448f634fe180ce9cfd58a74c78caeaea9e88",
+      "ticksPerQuarter": 6,
+      "language": "cmn",
+      "vocalParts": {
+        "tenor-a": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1
+          },
+          "basis": "score"
+        },
+        "tenor-b": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 2
+          },
+          "basis": "score",
+          "passages": [
+            {
+              "from": "0",
+              "until": "1",
+              "visits": "all",
+              "basis": "editor",
+              "rest": true
+            }
+          ]
+        },
+        "bass-a": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 2,
+            "layer": 1,
+            "chord": 1
+          },
+          "basis": "score"
+        },
+        "bass-b": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 2,
+            "layer": 1,
+            "chord": -1
+          },
+          "basis": "score"
+        }
+      },
+      "instructions": [
+        {
+          "about": "reading",
+          "status": "confirmed",
+          "basis": "marking",
+          "on": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1,
+            "visits": [
+              3
+            ]
+          },
+          "entries": [
+            {
+              "at": [
+                "1",
+                1
+              ],
+              "id": "sea",
+              "value": "hǎi"
+            }
+          ]
+        },
+        {
+          "about": "lang",
+          "routes": [
+            "route-c",
+            "route-d"
+          ],
+          "status": "confirmed",
+          "basis": "editor",
+          "on": {
+            "part": "P1",
+            "staff": 2,
+            "layer": 1,
+            "visits": "all"
+          },
+          "entries": [
+            {
+              "at": [
+                "1",
+                1
+              ],
+              "id": "wu",
+              "value": "zxx"
+            }
+          ]
+        }
+      ]
+    },
+    "routes": {
+      "route-a": {
+        "vocalPart": "tenor-a",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 10,
+            "vocalise": false
+          }
+        ]
+      },
+      "route-b": {
+        "vocalPart": "tenor-b",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 9,
+            "vocalise": false
+          }
+        ]
+      },
+      "route-c": {
+        "vocalPart": "bass-a",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 9,
+            "vocalise": false
+          }
+        ]
+      },
+      "route-d": {
+        "vocalPart": "bass-b",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 9,
+            "vocalise": false
+          }
+        ]
+      }
+    }
+  },
+  "changes": [
+    {
+      "id": "phrase-a",
+      "date": "2027-01-04",
+      "basis": "directive",
+      "scoreSha256": "76ceb607a0e4087b1eb34d0d8bc2448f634fe180ce9cfd58a74c78caeaea9e88",
+      "at": [
+        "1",
+        1
+      ],
+      "routes": [
+        "route-a"
+      ],
+      "visits": [
+        2
+      ],
+      "description": "第二遍在這裡換氣。"
+    },
+    {
+      "id": "restore-a",
+      "date": "2027-01-11",
+      "basis": "directive",
+      "scoreSha256": "76ceb607a0e4087b1eb34d0d8bc2448f634fe180ce9cfd58a74c78caeaea9e88",
+      "at": [
+        "1",
+        1
+      ],
+      "routes": [
+        "route-a"
+      ],
+      "visits": [
+        2
+      ],
+      "description": "恢復原譜。",
+      "supersedes": [
+        "phrase-a"
+      ]
+    }
+  ]
+}

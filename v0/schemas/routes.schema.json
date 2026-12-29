@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thaulian.example/schemas/routes.schema.json",
+  "title": "替代唱法檔",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "ticksPerQuarter", "measures", "routes"],
+  "properties": {
+    "format": {"description": "替代唱法的格式識別字。", "const": "thaulian.routes/v0.1"},
+    "ticksPerQuarter": {"description": "每個四分音符的刻度數。", "$ref": "vocal-lines.schema.json#/$defs/positive"},
+    "measures": {"description": "依演唱順序展開的小節，每次反覆各列一筆。", "$ref": "vocal-lines.schema.json#/properties/measures"},
+    "routes": {
+      "description": "以路線 ID 為鍵，依演唱順序列出固定段和選擇段。每條路線的片段總長等於全曲。",
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "vocal-lines.schema.json#/$defs/text"},
+      "additionalProperties": {
+        "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/block"}
+      }
+    }
+  },
+  "$defs": {
+    "block": {
+      "title": "演唱片段",
+      "type": "object", "required": ["ticks"],
+      "properties": {"ticks": {"description": "片段長度，單位為刻度。所有選項使用相同長度。", "$ref": "vocal-lines.schema.json#/$defs/positive"}},
+      "oneOf": [
+        {
+          "title": "固定段",
+          "required": ["line"],
+          "properties": {"line": {"description": "固定段的完整聲線，音符與換組時刻從片段起點 0 算起。", "$ref": "vocal-lines.schema.json#/$defs/line"}}
+        },
+        {
+          "title": "選擇段",
+          "required": ["id", "default", "options"],
+          "properties": {
+            "id": {"description": "本編曲內唯一的選擇段 ID。", "$ref": "vocal-lines.schema.json#/$defs/text"},
+            "default": {"description": "未指定唱法時採用的選項 ID，必須在本段的選項中。", "$ref": "vocal-lines.schema.json#/$defs/text"},
+            "options": {
+              "description": "以選項 ID 為鍵，列出本段至少兩種可選唱法。",
+              "type": "object", "minProperties": 2,
+              "propertyNames": {"$ref": "vocal-lines.schema.json#/$defs/text"},
+              "additionalProperties": {
+                "title": "演唱選項",
+                "type": "object", "additionalProperties": false,
+                "required": ["label", "line"],
+                "properties": {
+                  "label": {"description": "選項的顯示名稱。", "$ref": "vocal-lines.schema.json#/$defs/text"},
+                  "line": {"description": "此選項的完整聲線，音符與換組時刻從片段起點 0 算起。全段休止時仍須有起始組別。", "$ref": "vocal-lines.schema.json#/$defs/line"}
+                }
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    }
+  }
+}

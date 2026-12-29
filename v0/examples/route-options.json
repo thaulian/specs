@@ -1,0 +1,16 @@
+{
+  "id":"example","title":"回聲","languages":[],
+  "tracks":[
+    {"id":"a","label":"示範（輕柔）","singer":"demo","singerLabel":"示範","singerStyle":"soft","singerStyleLabel":"輕柔","url":"audio/soft-demo.opus","channels":[["echo"],["echo"],[]],"probe":{"url":"audio/probe-demo.opus","hz":[500,900,1300]},"choiceChannels":{"entry":{"early":[0],"late":[1]}}},
+    {"id":"b","label":"示範（明亮）","singer":"demo","singerLabel":"示範","singerStyle":"clear","singerStyleLabel":"明亮","url":"audio/clear-demo.opus","channels":[["echo"],["echo"],[]],"probe":{"url":"audio/probe-demo.opus","hz":[500,900,1300]},"choiceChannels":{"entry":{"early":[0],"late":[1]}}}
+  ],
+  "practice":{"format":"thaulian.practice/v0.2","rates":[1],"locations":{"1-1-v1":{"1":0}},
+    "accompaniment":[{"id":"piano","label":"鋼琴","kind":"piano"}],"instruments":[{"kind":"piano","label":"鋼琴"}],"interludes":[],"scores":[],
+    "routes":[{"id":"echo","label":"應答","defaultFor":[{"choirId":"demo","allOf":["ttbb-t2","trio-middle"],"picks":{"entry":"late"}},{"choirId":"demo","allOf":["echo-team"],"picks":{"entry":"late"}}],"phrases":[],
+      "choices":[{"id":"entry","text":"回聲","measure":1,"switch":{"1":[0,4]},"default":"early","options":[
+        {"id":"early","label":"先進","phrases":[{"id":"call","at":"1-1-v1","cycle":1,"section":"A","measure":1,"times":{"1":[0,3]},"words":[{"text":"Oh","lang":"zxx","vocalise":true,"notes":[{"1":[0.2,2.8]}]}]}]},
+        {"id":"late","label":"後進","phrases":[{"id":"call","at":"1-1-v1","cycle":1,"section":"A","measure":1,"times":{"1":[1,3]},"words":[{"text":"La","lang":"zxx","vocalise":true,"notes":[{"1":[1.2,2]},{"1":[2,2.8]}]}]}]}
+      ]}]
+    }]
+  }
+}

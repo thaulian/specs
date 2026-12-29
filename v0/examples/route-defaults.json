@@ -1,0 +1,32 @@
+{
+  "format": "thaulian.route-defaults/v0",
+  "source": "虛構練習團的分部說明",
+  "routes": {
+    "upper": [
+      {
+        "choirId": "paper",
+        "allOf": [
+          "high"
+        ]
+      },
+      {
+        "choirId": "cloud",
+        "allOf": [
+          "high",
+          "solo"
+        ],
+        "picks": {
+          "ending": "echo"
+        }
+      }
+    ],
+    "lower": [
+      {
+        "choirId": "paper",
+        "allOf": [
+          "low"
+        ]
+      }
+    ]
+  }
+}

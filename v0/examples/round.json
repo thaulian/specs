@@ -1,0 +1,15 @@
+{
+  "format": "thaulian.vocal-lines/v0.1",
+  "ticksPerQuarter": 2,
+  "measures": [
+    {"source":"a","visit":1,"ticks":4},
+    {"source":"a","visit":2,"ticks":4}
+  ],
+  "vocalLines": {
+    "solo": {
+      "groups": [{"at":0,"group":"solo"}],
+      "notes": [{"at":0,"ticks":2,"pitch":60},{"at":2,"ticks":2,"pitch":62},{"at":4,"ticks":2,"pitch":60},{"at":6,"ticks":2,"pitch":64}],
+      "syllables": [{"text":"風","lang":"cmn","reading":"fēng","notes":2},{"text":"雨","lang":"cmn","notes":1},{"text":"雨","lang":"cmn","notes":1}]
+    }
+  }
+}

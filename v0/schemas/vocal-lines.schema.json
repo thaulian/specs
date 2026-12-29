@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "聲線檔",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "ticksPerQuarter", "measures", "vocalLines"],
+  "properties": {
+    "format": {"description": "展開後的聲線格式識別字。", "const": "thaulian.vocal-lines/v0.1"},
+    "ticksPerQuarter": {"description": "每個四分音符的刻度數。", "$ref": "#/$defs/positive"},
+    "measures": {"description": "依演唱順序展開的小節，每次反覆各列一筆。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/measure"}},
+    "practice": {"description": "依譜面切分的練習段落。省略時不提供分段和播放對時。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/segment"}},
+    "vocalLines": {
+      "description": "以曲內路線 ID 為鍵，每條路線記錄一條單音聲線。",
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/text"},
+      "additionalProperties": {"$ref": "#/$defs/line"}
+    }
+  },
+  "$defs": {
+    "head": {
+      "title": "譜面音頭",
+      "type": "object", "additionalProperties": false,
+      "required": ["ticks"],
+      "properties": {
+        "ticks": {"description": "此音頭在譜上占用的刻度數。後續音頭接續前一個音，不重新起音。", "type": "integer", "minimum": 1},
+        "marks": {
+          "description": "這個音頭上的記號。scoop 是上滑，staccato 是斷奏。可重複，依原序保留。無記號時省略。",
+          "type": "array", "minItems": 1,
+          "items": {"oneOf": [{"enum": ["scoop", "staccato"]}, {"$ref": "#/$defs/otherMark"}]}
+        }
+      }
+    },
+    "otherMark": {
+      "title": "其他音頭記號",
+      "type": "object", "additionalProperties": false,
+      "required": ["other"],
+      "properties": {
+        "other": {"description": "尚無對應類別的記號，保留原文或描述。", "type": "string", "pattern": "\\S"},
+        "notation": {
+          "title": "原譜記號分類",
+          "description": "原譜記號的分類與元素名。只作來源識別，不指定唱法。",
+          "type": "object", "additionalProperties": false,
+          "required": ["category", "mark"],
+          "properties": {
+            "category": {"description": "記號所在的 MusicXML 容器。", "type": "string", "enum": ["articulations", "ornaments", "technical", "notations"]},
+            "mark": {"description": "原譜記號的 MusicXML 元素名。", "type": "string", "pattern": "\\S"}
+          }
+        }
+      }
+    },
+    "fall": {
+      "title": "下滑記號",
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "ticks": {"description": "譜上標明的下滑長度，須短於整音。未標時省略。", "type": "integer", "minimum": 1},
+        "cents": {"description": "譜上標明的下滑幅度，以音分為單位。未標時省略。", "type": "integer", "minimum": 1}
+      }
+    },
+    "segment": {
+      "title": "練習段落",
+      "type": "object", "additionalProperties": false,
+      "required": ["at", "section", "cycle", "start", "parts", "times"],
+      "properties": {
+        "at": {"description": "本份資料內唯一的定位代號。人聲用「輪-小節-v序號」，器樂用「輪-小節-i序號」。", "type": "string", "pattern": "^[0-9]+-[0-9]+-[vi][1-9][0-9]*$"},
+        "id": {"description": "人聲段的進度鍵，本份資料內唯一。人聲段必填，器樂段省略。", "$ref": "#/$defs/text"},
+        "section": {"description": "段落名稱。", "type": "string"},
+        "cycle": {"description": "全曲演唱輪次，從 1 起算。", "$ref": "#/$defs/positive"},
+        "start": {"description": "從展開後曲首算起的段落起點，單位為刻度。", "$ref": "#/$defs/tick"},
+        "parts": {
+          "description": "以路線 ID 為鍵，列出與本段相交的音符索引範圍，從 0 起算，含頭不含尾。休止路線省略，器樂段填空物件。",
+          "type": "object",
+          "additionalProperties": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/tick"}}
+        },
+        "times": {
+          "description": "以速度倍數的字串為鍵，列出對應音檔的起訖秒數。原速鍵為 1，各速從 0 秒連續到曲尾。",
+          "type": "object", "required": ["1"],
+          "propertyNames": {"pattern": "^[0-9]+([.][0-9]+)?$"},
+          "additionalProperties": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number", "minimum": 0}}
+        }
+      }
+    },
+    "text": {"type": "string", "pattern": "\\S"},
+    "positive": {"type": "integer", "minimum": 1},
+    "tick": {"type": "integer", "minimum": 0},
+    "measure": {
+      "title": "小節",
+      "type": "object", "additionalProperties": false,
+      "required": ["source", "visit", "ticks"],
+      "properties": {
+        "source": {"description": "原譜的小節識別碼。反覆唱到同一小節時沿用。", "$ref": "#/$defs/text"},
+        "visit": {"description": "這個原譜小節在展開後第幾次出現，從 1 起算。", "$ref": "#/$defs/positive"},
+        "ticks": {"description": "小節長度，單位為刻度。", "$ref": "#/$defs/positive"}
+      }
+    },
+    "line": {
+      "title": "單音聲線",
+      "type": "object", "additionalProperties": false,
+      "required": ["groups", "notes", "syllables"],
+      "properties": {
+        "groups": {"description": "依時間列出同唱組別的變更，第一筆從第 0 格開始。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/change"}},
+        "notes": {"description": "依起點排列的音符。空隙表示休止，全段休止時填空陣列。", "type": "array", "items": {"$ref": "#/$defs/note"}},
+        "syllables": {"description": "依演唱順序列出音節，合計須涵蓋本聲線全部音符。全段休止時填空陣列。", "type": "array", "items": {"$ref": "#/$defs/syllable"}}
+      }
+    },
+    "change": {
+      "title": "同唱組別變更",
+      "type": "object", "additionalProperties": false,
+      "required": ["at", "group"],
+      "properties": {
+        "at": {"description": "組別開始生效的刻度，從本聲線起點 0 算起。", "$ref": "#/$defs/tick"},
+        "group": {"description": "同唱組別代號。組別持續到下次變更或聲線結束。", "$ref": "#/$defs/text"}
+      }
+    },
+    "note": {
+      "title": "音符",
+      "type": "object", "additionalProperties": false,
+      "required": ["at", "pitch"],
+      "oneOf": [{"required": ["ticks"]}, {"required": ["heads"]}],
+      "properties": {
+        "at": {"description": "音符起始刻度。完整聲線從展開後曲首算起，替代唱法的片段從片段開頭算起。", "$ref": "#/$defs/tick"},
+        "ticks": {"description": "整音的刻度數。與 heads 擇一使用。", "type": "integer", "minimum": 1},
+        "heads": {
+          "description": "依序列出以延音線相連的音頭，總長為各音頭刻度數之和。單一音頭無記號時只寫 ticks。",
+          "type": "array", "minItems": 1,
+          "items": {"$ref": "#/$defs/head"},
+          "anyOf": [{"minItems": 2}, {"contains": {"required": ["marks"]}}]
+        },
+        "fall": {"description": "原譜有下滑時填寫。只畫記號時填空物件。", "$ref": "#/$defs/fall"},
+        "pitch": {"description": "譜面音高的 MIDI 音號，範圍為 0 至 127。", "type": "integer", "minimum": 0, "maximum": 127}
+      }
+    },
+    "syllable": {
+      "title": "演唱音節",
+      "type": "object", "additionalProperties": false,
+      "required": ["text", "lang", "notes"],
+      "properties": {
+        "text": {"description": "這個音節要唱的詞。無詞哼唱時填實際演唱的音節。", "$ref": "#/$defs/text"},
+        "lang": {"description": "此音節的語言代碼。", "$ref": "#/$defs/text"},
+        "reading": {"description": "指定的演唱讀法。省略時沒有另指定讀法。", "$ref": "#/$defs/text"},
+        "notes": {"description": "此音節依序對應的音符數。第一音起字，其餘延唱，中間不得休止。", "$ref": "#/$defs/positive"}
+      }
+    }
+  }
+}

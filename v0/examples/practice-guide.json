@@ -1,0 +1,14 @@
+{
+  "format": "thaulian.practice-guide/v0.3",
+  "locations": [
+    {"at": "1-1-v1", "tick": 0, "id": "wind", "measure": 1, "cycle": 1, "section": "A"},
+    {"at": "2-1-v1", "tick": 4, "id": "rain", "measure": 1, "cycle": 2, "section": "A"}
+  ],
+  "routes": [{
+    "id": "solo", "label": "獨唱",
+    "phrases": [
+      {"id": "wind", "tick": 0, "words": [{"syllables": 1, "reading": ["fēng"], "vocalise": false}]},
+      {"id": "rain", "tick": 4, "words": [{"syllables": 1, "vocalise": false}, {"syllables": 1, "vocalise": false}]}
+    ]
+  }]
+}

@@ -1,0 +1,108 @@
+{
+  "scoreSha256": "0994951d39dc6298b287ad9aee3703a5cf40d92f3bb95f37fc0128dfef21a4e7",
+  "ticksPerQuarter": 2,
+  "language": "cmn",
+  "vocalParts": {
+    "vocal-a": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 1,
+        "layer": 1
+      },
+      "basis": "score"
+    },
+    "vocal-b": {
+      "notesFrom": {
+        "part": "P1",
+        "staff": 1,
+        "layer": 2
+      },
+      "wordsFrom": {
+        "part": "P1",
+        "staff": 1,
+        "layer": 1
+      },
+      "basis": "score"
+    }
+  },
+  "routes": {
+    "high": {
+      "vocalPart": "vocal-a",
+      "basis": "score"
+    },
+    "low": {
+      "vocalPart": "vocal-b",
+      "basis": "score"
+    }
+  },
+  "instruments": [
+    "P2"
+  ],
+  "decisions": [
+    {
+      "id": "hold-ya",
+      "about": "join",
+      "where": [
+        {
+          "part": "P1",
+          "staff": 1,
+          "layer": 1,
+          "measure": 3,
+          "at": 2,
+          "visits": "all"
+        }
+      ],
+      "status": "confirmed",
+      "value": true,
+      "basis": "directive"
+    },
+    {
+      "id": "cloud",
+      "about": "text",
+      "routes": [
+        "low"
+      ],
+      "where": [
+        {
+          "part": "P1",
+          "staff": 1,
+          "layer": 2,
+          "measure": 1,
+          "at": 4,
+          "visits": [
+            2
+          ]
+        }
+      ],
+      "status": "provisional",
+      "value": "來",
+      "basis": "editor",
+      "question": "低音第二遍也唱「去」嗎？"
+    },
+    {
+      "id": "le",
+      "about": "reading",
+      "where": [
+        {
+          "part": "P1",
+          "staff": 1,
+          "layer": 1,
+          "measure": 2,
+          "at": 0,
+          "visits": "all"
+        },
+        {
+          "part": "P1",
+          "staff": 1,
+          "layer": 2,
+          "measure": 2,
+          "at": 0,
+          "visits": "all"
+        }
+      ],
+      "status": "confirmed",
+      "value": "liǎo",
+      "basis": "marking"
+    }
+  ]
+}

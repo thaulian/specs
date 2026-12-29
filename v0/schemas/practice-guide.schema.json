@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "練習編排", "type": "object", "additionalProperties": false,
+  "required": ["format","locations","routes"],
+  "dependentRequired":{"hiddenBeats":["beats"],"metronome":["beats"]},
+  "properties": {
+    "format": {"description": "練習編排的格式識別字。", "const": "thaulian.practice-guide/v0.3"},
+    "beats": {"description":"全曲拍點，含只發聲的拍，每項為譜面刻度及強度。","$ref":"#/$defs/beats"},
+    "metronome":{"description":"提供發聲節拍器。省略時只提供畫面拍點。","const":true},
+    "hiddenBeats":{"description":"畫面隱藏拍點的刻度區間，含起點、不含終點。","type":"array","minItems":1,"items":{"type":"array","minItems":2,"items":false,"prefixItems":[{"$ref":"#/$defs/tick"},{"$ref":"#/$defs/positive"}]}},
+    "abbreviations": {"description":"各合稱對應的路線代號。","type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{"type":"array","minItems":2,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}}},
+    "extendReviews": {"description":"延唱提示的判讀範圍和理由。只列有紀錄的樂句。","type":"array","minItems":1,"items":{"$ref":"#/$defs/extendReview"}},
+    "choices": {"description":"按原稿中的選擇段代號列出切換提示。只在提供切換時填寫。","type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{"$ref":"#/$defs/prompt"}},
+    "locations": {"description": "全曲共用的練習位置，依展開後的刻度排序。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/location"}},
+    "routes": {"description": "按顯示順序列出這次編排涵蓋的路線。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/route"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "id": {"type": "string", "pattern": "^\\S+(?![\\s\\S])"},
+    "tick": {"type": "integer", "minimum": 0},
+    "positive": {"type": "integer", "minimum": 1},
+    "bar": {"anyOf": [{"$ref":"#/$defs/text"},{"$ref":"#/$defs/tick"}]},
+    "beats": {"type":"array","items":{"type":"array","minItems":2,"items":false,"prefixItems":[{"$ref":"#/$defs/tick"},{"type":"integer","enum":[0,1,2]}]}},
+    "person": {
+      "title":"分部或兼唱角色","type":"object","required":["id","label"],"additionalProperties":false,
+      "properties":{
+        "id":{"description":"分部在父層內的代號或兼唱角色在全曲的代號。","$ref":"#/$defs/id"},
+        "label":{"description":"分部或角色名稱。","$ref":"#/$defs/text"}
+      }
+    },
+    "assignment":{
+      "title":"演唱分配","type":"object","required":["base","duty"],"additionalProperties":false,
+      "properties":{
+        "base":{"description":"由上而下列出到所選分部的完整路徑。","type":"array","minItems":1,"items":{"$ref":"#/$defs/person"}},
+        "duty":{"description":"兼唱角色，沒有填 null。","anyOf":[{"type":"null"},{"$ref":"#/$defs/person"}]},
+        "dutyLabel":{"description":"同一分部路徑的兼唱任務標題。","$ref":"#/$defs/text"}
+      }
+    },
+    "extendReview": {
+      "title":"延唱提示判讀","type":"object","additionalProperties":false,"required":["routes","phrases","reason"],
+      "properties":{
+        "routes":{"description":"適用的路線代號。每條路線都須唱下列每一句。","type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "phrases":{"description":"人聲樂句的 id。","type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}},
+        "reason":{"description":"決定哪些詞要標延唱提示，或整句都不標的理由。","$ref":"#/$defs/text"}
+      }
+    },
+    "prompt": {
+      "title":"切換提示","type":"object","additionalProperties":false,"required":["text"],
+      "properties":{
+        "text":{"description":"供團員辨認選擇段的文字。","$ref":"#/$defs/text"},
+        "options":{"description":"按原稿中的選項代號列出不同的顯示名稱或樂句內容。","type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/text"},"additionalProperties":{"$ref":"#/$defs/option"}}
+      }
+    },
+    "option": {
+      "title":"選項顯示","type":"object","additionalProperties":false,"minProperties":1,
+      "properties":{
+        "label":{"description":"選項另用的顯示名稱。省略時採用原稿中的選項名稱。","$ref":"#/$defs/text"},
+        "phrases":{"description":"選到這項時要套用的樂句差異。路線及樂句代號合起來須唯一。","type":"array","minItems":1,"items":{"$ref":"#/$defs/variant"}}
+      }
+    },
+    "variant": {
+      "title":"樂句差異","type":"object","additionalProperties":false,"required":["route","id"],"minProperties":3,
+      "properties":{
+        "route":{"description":"這項選擇會影響的路線代號。","$ref":"#/$defs/id"},
+        "id":{"description":"該路線上與選擇段重疊的樂句代號。","$ref":"#/$defs/id"},
+        "tick":{"description":"本次選擇的首音刻度。","$ref":"#/$defs/tick"},
+        "words":{"description":"本次選擇整句的分詞及顯示方式。","type":"array","minItems":1,"items":{"$ref":"#/$defs/word"}},
+        "meaning":{"description":"本次選擇的譯文。填 null 取消原譯文。","anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "annotation":{"description":"本次選擇的練唱註解。填 null 取消原註解。","anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "performer":{"description":"本次選擇要顯示的演唱聲部或角色。填 null 取消。","anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "scoreEnding":{"description":"本次選擇顯示時省略的原譜句尾。填 null 保留原文。","anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "cue":{"description":"本次選擇的共同提示代號。填 null 取消。","anyOf":[{"$ref":"#/$defs/text"},{"type":"null"}]},
+        "joinAfter":{"description":"本次共同提示略過的詞數。填 null 取消。","anyOf":[{"$ref":"#/$defs/positive"},{"type":"null"}]}
+      }
+    },
+    "location": {
+      "title": "練習位置", "type": "object", "additionalProperties": false,
+      "required": ["at","tick","cycle","section","measure"],
+      "oneOf": [
+        {"required":["id"], "not":{"anyOf":[{"required":["label"]},{"required":["until"]}]}},
+        {"required":["label","until"], "not":{"required":["id"]}}
+      ],
+      "properties": {
+        "singingGroups": {"description":"唱答時應一起靜音的分組，每組列出路線代號，單人也列。未知時省略。","type":"array","minItems":1,"items":{"type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/id"}}},
+        "at": {"description": "供成品使用的共同譜位代號，人聲用 v，器樂用 i。", "type":"string", "pattern":"^[0-9]+-[0-9]+-[vi][1-9][0-9]*(?![\\s\\S])"},
+        "tick": {"description": "共同起點的譜面刻度。", "$ref":"#/$defs/tick"},
+        "cycle": {"description": "段落輪次。無輪次填 null。", "type":["integer","null"], "minimum":1},
+        "section": {"description": "段名。沒有填 null。", "type":["string","null"]},
+        "measure": {"description": "共同定位使用的譜面小節號。", "$ref":"#/$defs/bar"},
+        "id": {"description": "人聲樂句的進度代號，各路線共用。", "$ref":"#/$defs/id"},
+        "label": {"description": "器樂段落名稱。", "$ref":"#/$defs/text"},
+        "until": {"description": "器樂段落結束的刻度。", "$ref":"#/$defs/positive"}
+      }
+    },
+    "route": {
+      "title": "編排路線", "type":"object", "additionalProperties":false,
+      "required":["id","label","phrases"],
+      "properties":{
+        "id":{"description":"聲線中的路線代號。","$ref":"#/$defs/id"},
+        "label":{"description":"顯示名稱。","$ref":"#/$defs/text"},
+        "section":{"description":"供選擇音源的聲區名稱。","$ref":"#/$defs/text"},
+        "assignment":{"description":"本路線的分部及兼唱角色。","$ref":"#/$defs/assignment"},
+        "phrases":{"description":"依演唱順序列出這條路線的所有樂句。這條路線全曲休止時填空陣列。","type":"array","items":{"$ref":"#/$defs/phrase"}},
+        "questions":{"description":"該路線的背譜題。","type":"array","minItems":1,"items":{"$ref":"#/$defs/question"}}
+      }
+    },
+    "phrase": {
+      "title": "編排樂句", "type":"object","additionalProperties":false,
+      "required":["id","tick","words"],
+      "dependentRequired":{"countIn":["downbeats"],"downbeats":["countIn"],"joinAfter":["cue"]},
+      "not":{"required":["watchConductor","countIn"]},
+      "properties":{
+        "id":{"description":"所屬人聲練習位置的進度代號。","$ref":"#/$defs/id"},
+        "tick":{"description":"本路線首音的譜面刻度，可晚於共同起點。","$ref":"#/$defs/tick"},
+        "words":{"description":"按順序切分本句的演唱音節。","type":"array","minItems":1,"items":{"$ref":"#/$defs/word"}},
+        "performer":{"description":"本句實際演唱的聲部或角色名稱。有 assignment 時必填。","$ref":"#/$defs/text"},
+        "scoreEnding":{"description":"顯示時從末詞省去一次的原譜標點。聲線保留原文。","$ref":"#/$defs/text"},
+        "meaning":{"description":"僅限本路線本句的譯文。","$ref":"#/$defs/text"},
+        "annotation":{"description":"供團員閱讀的練唱註解，不改變唱法。","$ref":"#/$defs/text"},
+        "cue":{"description":"同一位置內的共同提示代號。","$ref":"#/$defs/text"},
+        "joinAfter":{"description":"共同提示開頭略過的詞數。","$ref":"#/$defs/positive"},
+        "entryMeasure":{"description":"延後至其他小節才起唱時的起唱小節。","$ref":"#/$defs/bar"},
+        "endMeasure":{"description":"末音結束時的譜面小節。","$ref":"#/$defs/bar"},
+        "watchConductor":{"description":"進唱前提示看指揮。","const":true},
+        "countIn":{"description":"進唱前各倒數拍的譜面刻度。與 downbeats 一起提供。","type":"array","minItems":1,"items":{"$ref":"#/$defs/tick"}},
+        "downbeats":{"description":"有 countIn 時必填。倒數中屬於小節起拍的索引，從零算起。沒有起拍填空陣列。","type":"array","items":{"$ref":"#/$defs/tick"}}
+      }
+    },
+    "word":{
+      "title":"編排詞","type":"object","additionalProperties":false,"required":["syllables","vocalise"],
+      "dependentRequired":{"sourceCounts":["reading"]},
+      "if":{"not":{"required":["reading"]}},
+      "then":{"properties":{"written":{"items":{"properties":{"syllables":{"const":1}}}}}},
+      "properties":{
+        "syllables":{"description":"此詞占用的連續演唱音節數。","$ref":"#/$defs/positive"},
+        "vocalise":{"description":"是否為無詞哼唱。","type":"boolean"},
+        "reading":{"description":"每個顯示音節的讀音，與指定唱法分開。","type":"array","minItems":1,"items":{"$ref":"#/$defs/text"}},
+        "sourceCounts":{"description":"每個顯示音節依序涵蓋的聲線音節數。只有合併顯示時才填，須搭配 reading。","type":"array","minItems":1,"items":{"$ref":"#/$defs/positive"}},
+        "written":{"description":"練唱時顯示的拼寫。沒有 reading 時每個聲線音節各一組。省略時沿用聲線文字。","type":"array","minItems":1,"items":{"$ref":"#/$defs/group"}},
+        "pitchOptional":{"description":"本詞中可不發出音高的日語促音，以顯示音節從零編號。限一個聲線音節獨占一音。","type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/tick"}},
+        "extend":{"description":"提示延唱末音節。","const":true},
+        "groupStart":{"description":"從此詞另起排版分組。","const":true}
+      }
+    },
+    "group":{
+      "title":"原文分組","type":"object","additionalProperties":false,"required":["text","syllables"],
+      "properties":{"text":{"description":"顯示的原文。","$ref":"#/$defs/text"},"syllables":{"description":"這組對應的顯示音節數。","$ref":"#/$defs/positive"}}
+    },
+    "question":{
+      "title":"背譜題","type":"object","additionalProperties":false,"required":["id","answer","cue","children"],
+      "properties":{
+        "id":{"description":"此路線內唯一的題目代號。","$ref":"#/$defs/id"},
+        "answer":{"description":"依序列出要唱的樂句代號。","type":"array","minItems":1,"items":{"$ref":"#/$defs/id"}},
+        "cue":{"description":"用來提示的較早樂句代號，不提示填 null。","anyOf":[{"$ref":"#/$defs/id"},{"type":"null"}]},
+        "children":{"description":"依次組成此題的子題代號。","type":"array","items":{"$ref":"#/$defs/id"}}
+      }
+    }
+  }
+}

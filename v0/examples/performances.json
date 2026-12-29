@@ -1,0 +1,32 @@
+{
+  "format":"thaulian.performances/v0",
+  "versions":{
+    "room":{
+      "label":"團練","duration":12,
+      "spans":[[[0,1],[4,3],[8,5]],[[0,8],[4,11]]],
+      "mixes":{
+        "phone":{"label":"原錄音","tracks":{
+          "room":{"label":"全團含鋼琴","file":"room.wav","role":"mix","origin":"recorded"}
+        }},
+        "estimate":{"label":"估算分離","tracks":{
+          "voices":{"label":"合唱","file":"voices.wav","role":"vocals","origin":"separated"},
+          "keys":{"label":"鋼琴","file":"keys.wav","role":"accompaniment","origin":"separated"}
+        }}
+      }
+    },
+    "studio":{
+      "label":"實錄鋼琴與示範","duration":6,
+      "spans":[[[0,0],[2,1],[4,2],[6,3.5],[8,6]]],
+      "mixes":{
+        "live":{"label":"真人分軌","tracks":{
+          "lead":{"label":"示範","file":"duo.wav","channels":[0],"role":"vocals","origin":"recorded","routes":["solo"]},
+          "piano":{"label":"鋼琴","file":"duo.wav","channels":[1],"role":"accompaniment","origin":"recorded"}
+        }},
+        "guide":{"label":"合成人聲","tracks":{
+          "lead":{"label":"合成示範","file":"guide.wav","role":"vocals","origin":"generated","routes":["solo"]},
+          "piano":{"label":"鋼琴","file":"duo.wav","channels":[1],"role":"accompaniment","origin":"recorded"}
+        }}
+      }
+    }
+  }
+}

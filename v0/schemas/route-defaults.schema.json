@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thaulian.example/schemas/route-defaults-v0.json",
+  "title": "分組預設檔",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "source",
+    "routes"
+  ],
+  "properties": {
+    "format": {
+      "description": "分組預設的格式識別字。",
+      "const": "thaulian.route-defaults/v0"
+    },
+    "source": {
+      "description": "分組建議的來源說明，只用於編訂。",
+      "$ref": "#/$defs/text"
+    },
+    "routes": {
+      "description": "以路線 ID 為鍵，列出適用的分組規則。未列出的路線沒有分組建議，空物件表示全曲沒有分組預設。",
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/text"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "$ref": "#/$defs/rule"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "not": {
+        "pattern": "[\\uD800-\\uDFFF]"
+      }
+    },
+    "rule": {
+      "title": "分組規則",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "choirId",
+        "allOf"
+      ],
+      "properties": {
+        "choirId": {
+          "description": "規則適用的合唱團 ID。",
+          "$ref": "#/$defs/text"
+        },
+        "allOf": {
+          "description": "須同時具備的團內分組 ID。另有其他分組不影響比對。",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "picks": {
+          "description": "以選擇段 ID 為鍵，指定該段的選項 ID。未列出的段落採用各段預設。省略時全部採用預設。",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/text"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "format": "thaulian.vocal-lines/v0.1",
+  "ticksPerQuarter": 2,
+  "measures": [
+    {"source": "1", "visit": 1, "ticks": 4},
+    {"source": "2", "visit": 1, "ticks": 4},
+    {"source": "1", "visit": 2, "ticks": 4},
+    {"source": "3", "visit": 1, "ticks": 4}
+  ],
+  "vocalLines": {
+    "upper": {
+      "groups": [{"at": 0, "group": "upper"}],
+      "notes": [
+        {"at": 0, "ticks": 2, "pitch": 64},
+        {"at": 2, "ticks": 4, "pitch": 62},
+        {"at": 6, "ticks": 2, "pitch": 60},
+        {"at": 8, "ticks": 2, "pitch": 64},
+        {"at": 10, "ticks": 4, "pitch": 62},
+        {"at": 14, "ticks": 2, "pitch": 60}
+      ],
+      "syllables": [
+        {"text": "雲", "lang": "cmn", "reading": "yún", "notes": 2},
+        {"text": "來", "lang": "cmn", "reading": "lái", "notes": 1},
+        {"text": "雲", "lang": "cmn", "reading": "yún", "notes": 2},
+        {"text": "開", "lang": "cmn", "reading": "kāi", "notes": 1}
+      ]
+    },
+    "lower": {
+      "groups": [{"at": 0, "group": "lower"}],
+      "notes": [{"at": 12, "ticks": 4, "pitch": 48}],
+      "syllables": [{"text": "lu", "lang": "zxx", "notes": 1}]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+ <part-list><score-part id="P1"><part-name>Voices</part-name></score-part><score-part id="P2"><part-name>Piano</part-name></score-part></part-list>
+ <part id="P1">
+  <measure number="1">
+   <attributes><divisions>2</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+   <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
+   <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><lyric number="1"><text>風</text></lyric><lyric number="2"><text>雲</text></lyric></note>
+   <note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice></note>
+   <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><lyric number="1"><text>來</text></lyric><lyric number="2"><text>去</text></lyric></note>
+   <note><rest/><duration>2</duration><voice>1</voice></note>
+   <backup><duration>8</duration></backup>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>2</duration><voice>2</voice></note>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>2</duration><voice>2</voice></note>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>2</duration><voice>2</voice></note>
+   <note><rest/><duration>2</duration><voice>2</voice></note>
+  </measure>
+  <measure number="2">
+   <barline location="left"><ending number="1" type="start"/></barline>
+   <note><pitch><step>G</step><octave>4</octave></pitch><duration>4</duration><tie type="start"/><voice>1</voice><lyric number="1"><text>了</text></lyric></note>
+   <note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration><tie type="stop"/><voice>1</voice></note>
+   <note><rest/><duration>2</duration><voice>1</voice></note>
+   <backup><duration>8</duration></backup>
+   <note><pitch><step>G</step><octave>3</octave></pitch><duration>6</duration><voice>2</voice></note>
+   <note><rest/><duration>2</duration><voice>2</voice></note>
+   <barline location="right"><ending number="1" type="stop"/><repeat direction="backward"/></barline>
+  </measure>
+  <measure number="2">
+   <barline location="left"><ending number="2" type="start"/></barline>
+   <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><lyric number="2"><text>呀</text></lyric></note>
+   <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice></note>
+   <note><pitch><step>C</step><octave>4</octave></pitch><duration>4</duration><voice>1</voice><notations><articulations><falloff/></articulations></notations><lyric number="2"><text>啊</text></lyric></note>
+   <backup><duration>8</duration></backup>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>4</duration><voice>2</voice></note>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>4</duration><voice>2</voice><notations><articulations><falloff/></articulations></notations></note>
+   <barline location="right"><ending number="2" type="discontinue"/></barline>
+  </measure>
+ </part>
+ <part id="P2">
+  <measure number="1">
+   <attributes><divisions>2</divisions><time><beats>4</beats><beat-type>4</beat-type></time></attributes>
+   <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
+   <note><pitch><step>C</step><octave>2</octave></pitch><duration>8</duration><voice>1</voice></note>
+   <note><chord/><pitch><step>G</step><octave>2</octave></pitch><duration>8</duration><voice>1</voice></note>
+  </measure>
+  <measure number="2">
+   <barline location="left"><ending number="1" type="start"/></barline>
+   <direction><direction-type><words>rit.</words></direction-type></direction>
+   <note><pitch><step>G</step><octave>2</octave></pitch><duration>8</duration><voice>1</voice></note>
+   <barline location="right"><ending number="1" type="stop"/><repeat direction="backward"/></barline>
+  </measure>
+  <measure number="2">
+   <barline location="left"><ending number="2" type="start"/></barline>
+   <note><pitch><step>C</step><octave>2</octave></pitch><duration>8</duration><voice>1</voice></note>
+   <barline location="right"><ending number="2" type="discontinue"/></barline>
+  </measure>
+ </part>
+</score-partwise>

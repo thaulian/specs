@@ -1,0 +1,429 @@
+{
+  "id": "ferry",
+  "title": "渡口",
+  "languages": ["cmn"],
+  "tracks": [
+    {
+      "id": "demo",
+      "label": "示範",
+      "url": "audio/ferry.opus",
+      "slow": {"0.5": "audio/ferry-half.opus"},
+      "channels": [["high"], ["low"], []],
+      "probe": {"url": "audio/probe.opus", "hz": [400, 800, 1200]},
+      "choiceChannels": {"repeat-go": {"sing": [1], "rest": []}}
+    }
+  ],
+  "practice": {
+    "format": "thaulian.practice/v0.2",
+    "rates": [1, 0.5],
+    "accompaniment": [{"id": "piano", "label": "鋼琴", "kind": "piano"}],
+    "instruments": [{"label": "鋼琴", "kind": "piano"}],
+    "interludes": [
+      {
+        "at": "1-1-i1",
+        "section": null,
+        "cycle": 1,
+        "measure": 1,
+        "times": {"1": [0, 4], "0.5": [0, 8]},
+        "label": "前奏",
+        "words": [],
+        "kinds": ["piano"]
+      }
+    ],
+    "scores": [],
+    "locations": {
+      "1-1-i1": {"1": 0, "0.5": 0},
+      "1-2-v1": {"1": 4, "0.5": 8},
+      "1-3-v1": {"1": 8, "0.5": 16},
+      "2-2-v1": {"1": 12, "0.5": 24},
+      "2-3-v1": {"1": 16, "0.5": 32}
+    },
+    "routes": [
+      {
+        "id": "high",
+        "label": "高部",
+        "phrases": [
+          {
+            "id": "boat-1",
+            "at": "1-2-v1",
+            "section": "A",
+            "cycle": 1,
+            "measure": 2,
+            "endMeasure": 2,
+            "times": {"1": [4, 8], "0.5": [8, 16]},
+            "countIn": {"1": [2, 3], "0.5": [4, 6]},
+            "downbeats": [],
+            "cue": "boat",
+            "together": [],
+            "meaning": "渡船靠岸",
+            "words": [
+              {
+                "text": "船",
+                "lang": "cmn", "vocalise": false,
+                "reading": "chuán",
+                "notes": [{"1": [4, 5], "0.5": [8, 10]}, {"1": [5, 6], "0.5": [10, 12]}],
+                "syllables": [{"text": "chuán", "notes": 2}],
+                "written": [{"text": "船", "syllables": 1}]
+              },
+              {
+                "text": "來",
+                "lang": "cmn", "vocalise": false,
+                "reading": "lái",
+                "notes": [{"1": [6, 8], "0.5": [12, 16]}],
+                "syllables": [{"text": "lái", "notes": 1}],
+                "written": [{"text": "來", "syllables": 1}]
+              }
+            ]
+          },
+          {
+            "id": "go-1",
+            "at": "1-3-v1",
+            "section": "A",
+            "cycle": 1,
+            "measure": 3,
+            "endMeasure": 3,
+            "times": {"1": [8, 10], "0.5": [16, 20]},
+            "together": ["low"],
+            "meaning": "出發",
+            "words": [
+              {
+                "text": "go",
+                "lang": "en", "vocalise": false,
+                "notes": [{"1": [8, 10], "0.5": [16, 20]}],
+                "syllables": [{"text": "go", "notes": 1}]
+              }
+            ]
+          },
+          {
+            "id": "boat-2",
+            "at": "2-2-v1",
+            "section": "A",
+            "cycle": 2,
+            "measure": 2,
+            "endMeasure": 2,
+            "times": {"1": [12, 16], "0.5": [24, 32]},
+            "cue": "boat",
+            "together": [],
+            "meaning": "渡船靠岸",
+            "words": [
+              {
+                "text": "船",
+                "lang": "cmn", "vocalise": false,
+                "reading": "chuán",
+                "notes": [{"1": [12, 13], "0.5": [24, 26]}, {"1": [13, 14], "0.5": [26, 28]}],
+                "syllables": [{"text": "chuán", "notes": 2}],
+                "written": [{"text": "船", "syllables": 1}]
+              },
+              {
+                "text": "來",
+                "lang": "cmn", "vocalise": false,
+                "reading": "lái",
+                "notes": [{"1": [14, 16], "0.5": [28, 32]}],
+                "syllables": [{"text": "lái", "notes": 1}],
+                "written": [{"text": "來", "syllables": 1}]
+              }
+            ]
+          },
+          {
+            "id": "go-2",
+            "at": "2-3-v1",
+            "section": "A",
+            "cycle": 2,
+            "measure": 3,
+            "endMeasure": 3,
+            "times": {"1": [16, 18], "0.5": [32, 36]},
+            "together": ["low"],
+            "meaning": "出發",
+            "words": [
+              {
+                "text": "go",
+                "lang": "en", "vocalise": false,
+                "notes": [{"1": [16, 18], "0.5": [32, 36]}],
+                "syllables": [{"text": "go", "notes": 1}]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "low",
+        "label": "低部",
+        "phrases": [
+          {
+            "id": "boat-1",
+            "at": "1-2-v1",
+            "section": "A",
+            "cycle": 1,
+            "measure": 2,
+            "endMeasure": 2,
+            "times": {"1": [6, 8], "0.5": [12, 16]},
+            "cue": "boat",
+            "joinAfter": 1,
+            "together": [],
+            "meaning": "來了",
+            "words": [
+              {
+                "text": "來",
+                "lang": "cmn", "vocalise": false,
+                "reading": "lái",
+                "notes": [{"1": [6, 8], "0.5": [12, 16]}],
+                "syllables": [{"text": "lái", "notes": 1}],
+                "written": [{"text": "來", "syllables": 1}]
+              }
+            ]
+          },
+          {
+            "id": "go-1",
+            "at": "1-3-v1",
+            "section": "A",
+            "cycle": 1,
+            "measure": 3,
+            "endMeasure": 3,
+            "times": {"1": [8, 10], "0.5": [16, 20]},
+            "together": ["high"],
+            "meaning": "出發",
+            "words": [
+              {
+                "text": "go",
+                "lang": "en", "vocalise": false,
+                "notes": [{"1": [8, 10], "0.5": [16, 20]}],
+                "syllables": [{"text": "go", "notes": 1}]
+              }
+            ]
+          },
+          {
+            "id": "boat-2",
+            "at": "2-2-v1",
+            "section": "A",
+            "cycle": 2,
+            "measure": 2,
+            "endMeasure": 2,
+            "times": {"1": [14, 16], "0.5": [28, 32]},
+            "cue": "boat",
+            "joinAfter": 1,
+            "together": [],
+            "meaning": "來了",
+            "words": [
+              {
+                "text": "來",
+                "lang": "cmn", "vocalise": false,
+                "reading": "lái",
+                "notes": [{"1": [14, 16], "0.5": [28, 32]}],
+                "syllables": [{"text": "lái", "notes": 1}],
+                "written": [{"text": "來", "syllables": 1}]
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "repeat-go",
+            "measure": 3,
+            "text": "反覆時的「go」",
+            "switch": {"1": [16, 20], "0.5": [32, 40]},
+            "default": "sing",
+            "options": [
+              {
+                "id": "sing",
+                "label": "照唱",
+                "phrases": [
+                  {
+                    "id": "go-2",
+                    "at": "2-3-v1",
+                    "section": "A",
+                    "cycle": 2,
+                    "measure": 3,
+                    "endMeasure": 3,
+                    "times": {"1": [16, 18], "0.5": [32, 36]},
+                    "together": ["high"],
+                    "meaning": "出發",
+                    "words": [
+                      {
+                        "text": "go",
+                        "lang": "en", "vocalise": false,
+                        "notes": [{"1": [16, 18], "0.5": [32, 36]}],
+                        "syllables": [{"text": "go", "notes": 1}]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {"id": "rest", "label": "休止", "phrases": []}
+            ]
+          }
+        ]
+      }
+    ],
+    "beats": {
+      "1": [
+        [0, 2],
+        [1, 0],
+        [2, 0],
+        [3, 0],
+        [4, 2],
+        [5, 0],
+        [6, 0],
+        [7, 0],
+        [8, 2],
+        [9, 0],
+        [10, 0],
+        [11, 0],
+        [12, 2],
+        [13, 0],
+        [14, 0],
+        [15, 0],
+        [16, 2],
+        [17, 0],
+        [18, 0],
+        [19, 0]
+      ],
+      "0.5": [
+        [0, 2],
+        [2, 0],
+        [4, 0],
+        [6, 0],
+        [8, 2],
+        [10, 0],
+        [12, 0],
+        [14, 0],
+        [16, 2],
+        [18, 0],
+        [20, 0],
+        [22, 0],
+        [24, 2],
+        [26, 0],
+        [28, 0],
+        [30, 0],
+        [32, 2],
+        [34, 0],
+        [36, 0],
+        [38, 0]
+      ]
+    },
+    "metronome": [
+      {
+        "route": "high",
+        "picks": {},
+        "beats": {
+          "1": [
+            [4, 2],
+            [5, 0],
+            [6, 0],
+            [7, 0],
+            [8, 2],
+            [9, 0],
+            [10, 0],
+            [11, 0],
+            [12, 2],
+            [13, 0],
+            [14, 0],
+            [15, 0],
+            [16, 2],
+            [17, 0]
+          ],
+          "0.5": [
+            [8, 2],
+            [10, 0],
+            [12, 0],
+            [14, 0],
+            [16, 2],
+            [18, 0],
+            [20, 0],
+            [22, 0],
+            [24, 2],
+            [26, 0],
+            [28, 0],
+            [30, 0],
+            [32, 2],
+            [34, 0]
+          ]
+        }
+      },
+      {
+        "route": "low",
+        "picks": {"repeat-go": "sing"},
+        "beats": {
+          "1": [
+            [6, 0],
+            [7, 0],
+            [8, 2],
+            [9, 0],
+            [10, 0],
+            [11, 0],
+            [12, 2],
+            [13, 0],
+            [14, 0],
+            [15, 0],
+            [16, 2],
+            [17, 0]
+          ],
+          "0.5": [
+            [12, 0],
+            [14, 0],
+            [16, 2],
+            [18, 0],
+            [20, 0],
+            [22, 0],
+            [24, 2],
+            [26, 0],
+            [28, 0],
+            [30, 0],
+            [32, 2],
+            [34, 0]
+          ]
+        }
+      },
+      {
+        "route": "low",
+        "picks": {"repeat-go": "rest"},
+        "beats": {
+          "1": [[6, 0], [7, 0], [8, 2], [9, 0], [10, 0], [11, 0], [12, 2], [13, 0], [14, 0], [15, 0]],
+          "0.5": [[12, 0], [14, 0], [16, 2], [18, 0], [20, 0], [22, 0], [24, 2], [26, 0], [28, 0], [30, 0]]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "route": "high",
+        "picks": {},
+        "questions": [
+          {
+            "id": "whole",
+            "answer": ["boat-1", "go-1", "boat-2", "go-2"],
+            "children": ["q1", "q2", "q3", "q4"],
+            "cue": null,
+            "leadIn": {"1": [2, 4], "0.5": [4, 8]}
+          },
+          {
+            "id": "q1",
+            "answer": ["boat-1"],
+            "children": [],
+            "cue": null,
+            "leadIn": {"1": [2, 4], "0.5": [4, 8]}
+          },
+          {
+            "id": "q2",
+            "answer": ["go-1"],
+            "children": [],
+            "cue": "boat-1",
+            "leadIn": {"1": [6, 8], "0.5": [12, 16]}
+          },
+          {
+            "id": "q3",
+            "answer": ["boat-2"],
+            "children": [],
+            "cue": "go-1",
+            "leadIn": {"1": [10, 12], "0.5": [20, 24]}
+          },
+          {
+            "id": "q4",
+            "answer": ["go-2"],
+            "children": [],
+            "cue": "boat-2",
+            "leadIn": {"1": [14, 16], "0.5": [28, 32]}
+          }
+        ]
+      }
+    ]
+  }
+}

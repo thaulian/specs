@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise version="4.0">
+ <part-list><score-part id="P1"><part-name>Choir</part-name></score-part></part-list>
+ <part id="P1">
+  <measure number="0" implicit="yes">
+   <attributes><divisions>6</divisions><time><beats>4</beats><beat-type>4</beat-type></time><staves>2</staves><clef number="1"><sign>G</sign><line>2</line><clef-octave-change>-1</clef-octave-change></clef><clef number="2"><sign>F</sign><line>4</line></clef></attributes>
+   <note><pitch><step>G</step><octave>3</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>小</text></lyric></note>
+   <backup><duration>6</duration></backup>
+   <note><rest/><duration>6</duration><voice>3</voice><type>quarter</type><staff>2</staff></note>
+  </measure>
+  <measure number="1">
+   <barline location="left"><bar-style>heavy-light</bar-style><repeat direction="forward"/></barline>
+   <note><pitch><step>C</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>河</text></lyric><lyric number="2"><syllabic>single</syllabic><text>一</text></lyric><lyric number="3"><syllabic>single</syllabic><text>海</text></lyric></note>
+   <note><pitch><step>D</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><staff>1</staff></note>
+   <note><pitch><step>E</step><octave>4</octave></pitch><duration>2</duration><voice>1</voice><type>eighth</type><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification><staff>1</staff></note>
+   <note><pitch><step>G</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>流</text></lyric><lyric number="2"><syllabic>single</syllabic><text>聲</text></lyric><lyric number="3"><syllabic>single</syllabic><text>天</text></lyric></note>
+   <note><pitch><step>G</step><octave>4</octave></pitch><duration>12</duration><tie type="start"/><voice>1</voice><type>half</type><staff>1</staff></note>
+   <backup><duration>24</duration></backup>
+   <note><pitch><step>C</step><octave>4</octave></pitch><duration>12</duration><voice>2</voice><type>half</type><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>山</text></lyric><lyric number="2"><syllabic>single</syllabic><text>山</text></lyric><lyric number="3"><syllabic>single</syllabic><text>山</text></lyric></note>
+   <note><pitch><step>B</step><octave>3</octave></pitch><duration>12</duration><voice>2</voice><type>half</type><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>中</text></lyric><lyric number="2"><syllabic>single</syllabic><text>中</text></lyric><lyric number="3"><syllabic>single</syllabic><text>中</text></lyric></note>
+   <backup><duration>24</duration></backup>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>12</duration><voice>3</voice><type>half</type><staff>2</staff><lyric number="1"><syllabic>single</syllabic><text>嗚</text></lyric><lyric number="2"><syllabic>single</syllabic><text>嗚</text></lyric><lyric number="3"><syllabic>single</syllabic><text>嗚</text></lyric></note>
+   <note><chord/><pitch><step>E</step><octave>3</octave></pitch><duration>12</duration><voice>3</voice><type>half</type><staff>2</staff></note>
+   <note><pitch><step>G</step><octave>2</octave></pitch><duration>12</duration><voice>3</voice><type>half</type><staff>2</staff><lyric number="1"><syllabic>single</syllabic><text>喔</text></lyric><lyric number="2"><syllabic>single</syllabic><text>喔</text></lyric><lyric number="3"><syllabic>single</syllabic><text>喔</text></lyric></note>
+  </measure>
+  <measure number="2">
+   <note><pitch><step>G</step><octave>4</octave></pitch><duration>12</duration><tie type="stop"/><voice>1</voice><type>half</type><staff>1</staff></note>
+   <note><pitch><step>F</step><octave>4</octave></pitch><duration>6</duration><voice>1</voice><type>quarter</type><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>啊</text></lyric><lyric number="2"><syllabic>single</syllabic><text>啊</text></lyric><lyric number="3"><syllabic>single</syllabic><text>啊</text></lyric></note>
+   <note><rest/><duration>6</duration><voice>1</voice><type>quarter</type><staff>1</staff></note>
+   <backup><duration>24</duration></backup>
+   <note><pitch><step>A</step><octave>3</octave></pitch><duration>18</duration><voice>2</voice><type>half</type><dot/><staff>1</staff><lyric number="1"><syllabic>single</syllabic><text>唱</text></lyric><lyric number="2"><syllabic>single</syllabic><text>唱</text></lyric><lyric number="3"><syllabic>single</syllabic><text>唱</text></lyric></note>
+   <note><rest/><duration>6</duration><voice>2</voice><type>quarter</type><staff>1</staff></note>
+   <backup><duration>24</duration></backup>
+   <note><pitch><step>C</step><octave>3</octave></pitch><duration>18</duration><voice>3</voice><type>half</type><dot/><staff>2</staff><lyric number="1"><syllabic>single</syllabic><text>嗚</text></lyric><lyric number="2"><syllabic>single</syllabic><text>嗚</text></lyric><lyric number="3"><syllabic>single</syllabic><text>嗚</text></lyric></note>
+   <note><chord/><pitch><step>C</step><octave>2</octave></pitch><duration>18</duration><voice>3</voice><type>half</type><dot/><staff>2</staff></note>
+   <note><rest/><duration>6</duration><voice>3</voice><type>quarter</type><staff>2</staff></note>
+   <barline location="right"><bar-style>light-heavy</bar-style><repeat direction="backward" times="3"/></barline>
+  </measure>
+ </part>
+</score-partwise>

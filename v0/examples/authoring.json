@@ -1,0 +1,98 @@
+{
+  "format": "thaulian.authoring/v0.7",
+  "song": {"title":"風與雲","languages":["cmn"]},
+  "singing": {
+    "score": {
+      "scoreSha256": "0994951d39dc6298b287ad9aee3703a5cf40d92f3bb95f37fc0128dfef21a4e7",
+      "ticksPerQuarter": 2,
+      "language": "cmn",
+      "vocalParts": {
+        "vocal-a": {"notesFrom":{"part":"P1","staff":1,"layer":1},"basis":"score"},
+        "vocal-b": {
+          "notesFrom": {"part":"P1","staff":1,"layer":2},
+          "wordsFrom": {"part":"P1","staff":1,"layer":1},
+          "basis": "score"
+        }
+      },
+      "instruments": ["P2"],
+      "instructions": [
+        {
+          "about": "join",
+          "status": "confirmed",
+          "basis": "directive",
+          "on": {"part":"P1","staff":1,"layer":1,"visits":"all"},
+          "entries": [{"id":"hold-ya","at":[{"number":"2","index":3},2],"value":true}]
+        },
+        {
+          "about": "text",
+          "status": "provisional",
+          "basis": "editor",
+          "routes": ["low"],
+          "question": "低音第二遍也唱「去」嗎？",
+          "on": {"part":"P1","staff":1,"layer":2,"visits":[2]},
+          "entries": [{"id":"cloud","at":["1",3],"value":"來"}]
+        },
+        {
+          "about": "reading",
+          "status": "confirmed",
+          "basis": "marking",
+          "on": {"part":"P1","staff":1,"visits":"all"},
+          "columns": ["number","quarter","layer"],
+          "entries": [
+            {
+              "id": "le",
+              "points": [[{"number":"2","index":2},1,1],[{"number":"2","index":2},1,2]],
+              "value": "liǎo"
+            }
+          ]
+        }
+      ]
+    },
+    "routes": {
+      "high": {
+        "vocalPart": "vocal-a",
+        "basis": "score",
+        "name": {"label":"高音組"},
+        "textKinds": [{"syllables":7,"vocalise":false}]
+      },
+      "low": {
+        "vocalPart": "vocal-b",
+        "basis": "score",
+        "name": {"label":"低音組"},
+        "textKinds": [{"syllables":7,"vocalise":false}]
+      }
+    },
+    "directions": {"tempos":[{"at":["1",1,1],"quartersPerMinute":80,"basis":"practice"}]}
+  },
+  "practiceGuide": {
+    "order": ["high","low"],
+    "wordUnit": "syllable",
+    "referenceBars": "printed",
+    "pulse": "quarterWithDownbeat",
+    "sections": [
+      {
+        "name": "開頭",
+        "cycle": 1,
+        "rows": [
+          {
+            "start": ["1",1,1],
+            "id": "first",
+            "entries": [{"for":["high","low"],"annotation":"兩部各唱自己的音。"}],
+            "singingGroups": [["high"],["low"]]
+          }
+        ]
+      },
+      {
+        "name": "再唱",
+        "cycle": 2,
+        "rows": [
+          {
+            "start": ["1",1,2],
+            "id": "second",
+            "entries": [{"for":["high"]},{"for":["low"],"annotation":"這一遍的字還待確認。"}]
+          }
+        ]
+      }
+    ]
+  }
+}

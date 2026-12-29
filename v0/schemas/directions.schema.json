@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "演唱指示",
+  "type": "object", "additionalProperties": false,
+  "required": ["format"], "minProperties": 2,
+  "properties": {
+    "format": {"description": "演唱指示的格式識別字。", "const": "thaulian.directions/v0.5"},
+    "tempoHints": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tempoHint"}, "description": "未定量變速，依起點排列。"},
+    "rubato": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/rubato"}, "description": "自由速度窗，依起點排列。"},
+    "tempos": {"description": "全曲共用的速度，首項從零開始。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/tempo"}},
+    "stretches": {"description": "全體一起改變拍長的區間。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/stretch"}},
+    "releases": {"description": "指定路線提早收音，其他位置照原來的拍子走。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/release"}},
+    "connections": {"description":"相鄰同高音的接法，可跨音節。","type":"array","minItems":1,"items":{"$ref":"#/$defs/connection"}},
+    "endings": {"description":"在唱完音節後的空檔收尾子音。","type":"array","minItems":1,"items":{"$ref":"#/$defs/ending"}},
+    "marks": {"description":"指定一種譜面記號在哪些位置採用同一唱法。","type":"array","minItems":1,"items":{"$ref":"#/$defs/mark"}},
+    "falls": {"description": "補足音尾下滑的唱法。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/fall"}},
+    "dynamics": {"description": "指定路線的力度與變化。", "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/dynamic"}}
+  },
+  "$defs": {
+    "at": {"description": "從展開後曲首起算的譜面刻度。", "type": "integer", "minimum": 0},
+    "basis": {"description": "譜面明載、負責詮釋者指定，或練習暫定。", "enum": ["score", "directive", "practice"]},
+    "routes": {"description": "適用的聲線路線代號。", "type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "\\S"}},
+    "positive": {"type": "integer", "minimum": 1},
+    "transition": {"type": "object", "additionalProperties": false, "properties": {"until": {"$ref": "#/$defs/positive", "description": "指示結束的位置。"}, "target": {"type": "number", "exclusiveMinimum": 0, "description": "終點的每分鐘四分音符數，省略時由同位的下一筆速度給定。"}, "meanTempoAt": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1, "description": "達到兩端平均速度時的譜位比例，預設 0.5。"}, "basis": {"$ref": "#/$defs/basis", "description": "此項的依據，選填時沿用上一層。"}, "shapeBasis": {"$ref": "#/$defs/basis", "description": "曲線形狀的依據，省略時沿用變速目標的依據。"}}, "required": ["until"], "dependentRequired": {"basis": ["target"]}, "title": "速度曲線"},
+    "curve": {"type": "object", "additionalProperties": false, "properties": {"curvature": {"type": "number", "minimum": 0, "maximum": 1, "description": "彎曲程度，0 至 1。"}, "protraction": {"type": "number", "minimum": -1, "maximum": 1, "description": "變化偏前或偏後，−1 至 1。"}, "subNoteDynamics": {"type": "boolean", "description": "真值讓持續音跟隨變化，假值在起音取樣，省略表示未指定。"}, "basis": {"$ref": "#/$defs/basis", "description": "此項的依據，選填時沿用上一層。"}, "target": {"description": "曲末目標力度。", "enum": ["pppp", "ppp", "pp", "p", "mp", "mf", "f", "ff", "fff", "ffff"]}, "targetBasis": {"$ref": "#/$defs/basis", "description": "曲末目標力度的依據，省略時沿用曲線依據。"}}, "dependentRequired": {"targetBasis": ["target"]}, "title": "力度曲線"},
+    "tempoHint": {"type": "object", "additionalProperties": false, "properties": {"at": {"$ref": "#/$defs/at", "description": "指示的起點。"}, "kind": {"enum": ["ritardando", "accelerando"], "description": "只保留漸慢或漸快的方向。"}, "basis": {"$ref": "#/$defs/basis", "description": "此項的依據，選填時沿用上一層。"}}, "required": ["at", "kind", "basis"], "title": "未定量變速"},
+    "rubato": {"type": "object", "additionalProperties": false, "properties": {"at": {"$ref": "#/$defs/at", "description": "指示的起點。"}, "until": {"$ref": "#/$defs/positive", "description": "指示結束的位置。"}, "intensity": {"type": "number", "exclusiveMinimum": 0, "description": "譜位比例的正指數。"}, "basis": {"$ref": "#/$defs/basis", "description": "此項的依據，選填時沿用上一層。"}, "loop": {"type": "boolean", "description": "是否重複套用完整窗，預設否。"}, "frameLength": {"$ref": "#/$defs/positive", "description": "每窗格數，省略時取整段。"}}, "required": ["at", "until", "intensity", "basis"], "title": "自由速度窗"},
+    "tempo": {
+      "title": "速度", "type": "object", "additionalProperties": false,
+      "required": ["at","basis","quartersPerMinute"],
+      "properties": {
+        "at": {"$ref": "#/$defs/at"}, "basis": {"$ref": "#/$defs/basis"},
+        "transition": {"$ref": "#/$defs/transition", "description": "速度曲線，未指定時沿用原有規則。"},
+        "quartersPerMinute": {"description": "每分鐘的四分音符數。", "type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "stretch": {
+      "title": "拍長變化", "type": "object", "additionalProperties": false,
+      "required": ["at","basis","kind","spans"],
+      "properties": {
+        "at": {"$ref": "#/$defs/at"}, "basis": {"$ref": "#/$defs/basis"},
+        "kind": {"description": "漸慢、漸快或延長。", "enum": ["ritardando","accelerando","fermata"]},
+        "spans": {"description": "依次相接，每項列出譜面格數和演出所占格數，兩者皆為正整數。", "type": "array", "minItems": 1,
+          "items": {"type": "array", "minItems": 2, "items": false, "prefixItems": [{"$ref": "#/$defs/positive"},{"$ref": "#/$defs/positive"}]}}
+      }
+    },
+    "connection": {
+      "title":"同音接法", "type":"object", "additionalProperties":false,
+      "required":["at","basis","routes","kind"],
+      "properties":{
+        "at":{"$ref":"#/$defs/at","description":"後一個音的起點。"},
+        "basis":{"$ref":"#/$defs/basis"}, "routes":{"$ref":"#/$defs/routes"},
+        "kind":{"description":"維持原音，不重新起音。跨音節時延續同一母音，保留兩個音節。","const":"sustain"}
+      }
+    },
+    "ending": {
+      "title":"字尾子音", "type":"object", "additionalProperties":false,
+      "required":["at","basis","routes","suffix","ipa"],
+      "properties":{
+        "at":{"$ref":"#/$defs/positive","description":"該音節最後一音的譜面結束位置。"},
+        "basis":{"$ref":"#/$defs/basis"}, "routes":{"$ref":"#/$defs/routes"},
+        "suffix":{"description":"音節原字中對應字尾子音的部分。","type":"string","pattern":"\\S"},
+        "ipa":{"description":"字尾子音的國際音標，不加括號。","type":"string","pattern":"\\S"}
+      }
+    },
+    "markPosition": {
+      "title":"記號位置", "type":"object", "additionalProperties":false,
+      "required":["at","routes"],
+      "properties":{
+        "occurrence": {"description": "同一音頭上同名記號的序號，從 1 起算。同名記號有多個時必填。", "type": "integer", "minimum": 1},
+        "at":{"$ref":"#/$defs/at","description":"記號所在音頭的起點，續音頭也可指定。"},
+        "routes":{"$ref":"#/$defs/routes"}
+      }
+    },
+    "mark": {
+      "title":"記號的唱法", "type":"object", "additionalProperties":false,
+      "required":["where","basis","mark","effect"],
+      "properties":{
+        "where":{"description":"採用這個唱法的音頭與路線。","type":"array","minItems":1,"items":{"$ref":"#/$defs/markPosition"}},
+        "basis":{"$ref":"#/$defs/basis"},
+        "mark":{"description":"聲線記號的完整名稱，含 other 的全部文字。","type":"string","pattern":"\\S"},
+        "effect":{"description":"唱滿、唱原音、滑入、續音下探或按比例收音。","enum":["fullValue","plain","scoop","dip","durationRatio"]},
+        "cents":{"description":"從低多少音分滑入，或續音向下探多少音分。","type":"integer","minimum":1},
+        "sounding":{"description":"原音唱出的比例。用小於一的正最簡分數。","type":"string","pattern":"^[1-9][0-9]{0,8}/[1-9][0-9]{0,8}(?![\\s\\S])"},
+        "question":{"description":"尚待確認的唱法。提供時須標示暫定。","type":"string","pattern":"\\S"}
+      },
+      "allOf":[{"$ref":"#/$defs/markRules"}]
+    },
+    "markRules": {
+      "allOf":[
+        {"if":{"properties":{"effect":{"const":"plain"}}},
+         "then":{"properties":{"basis":{"enum":["directive","practice"]}}}},
+        {"if":{"properties":{"effect":{"const":"fullValue"}}},
+         "then":{"properties":{"mark":{"const":"tenuto"}}}},
+        {"if":{"properties":{"effect":{"enum":["scoop","dip"]}}},
+         "then":{"required":["cents"],"properties":{"mark":{"const":"scoop"}}},
+         "else":{"not":{"required":["cents"]}}},
+        {"if":{"properties":{"effect":{"const":"durationRatio"}}},
+         "then":{"required":["sounding"]},"else":{"not":{"required":["sounding"]}}},
+        {"if":{"properties":{"basis":{"const":"practice"}}}, "then":{"required":["question"]}}
+      ]
+    },
+    "release": {
+      "title": "提早收音", "type": "object", "additionalProperties": false,
+      "required": ["at","basis","routes","ticks"],
+      "properties": {
+        "at": {"$ref": "#/$defs/at", "description": "要提早收音的音符起點。"},
+        "basis": {"$ref": "#/$defs/basis"}, "routes": {"$ref": "#/$defs/routes"},
+        "ticks": {"$ref": "#/$defs/positive", "description": "比原譜提早的格數。"}
+      }
+    },
+    "fall": {
+      "title": "下滑指示", "type": "object", "additionalProperties": false,
+      "required": ["at","basis","routes"], "minProperties": 4,
+      "properties": {
+        "at": {"$ref": "#/$defs/at", "description": "原譜有下滑記號的音符起點。"},
+        "basis": {"$ref": "#/$defs/basis"}, "routes": {"$ref": "#/$defs/routes"},
+        "ticks": {"$ref": "#/$defs/positive", "description": "整段下滑的格數。"},
+        "cents": {"$ref": "#/$defs/positive", "description": "下降的音分數。"},
+        "borrow": {"$ref": "#/$defs/positive", "description": "向後方休止借用的格數。沒有借用時省略。"}
+      }
+    },
+    "dynamic": {
+      "title": "力度", "type": "object", "additionalProperties": false,
+      "required": ["at","basis","routes"],
+      "oneOf": [{"required": ["level"], "not": {"anyOf": [{"required":["change"]},{"required":["until"]}]}},
+                {"required":["change","until"], "not":{"required":["level"]}}],
+      "dependentRequired": {"curve":["change"]},
+      "properties": {
+        "curve": {"$ref": "#/$defs/curve", "description": "力度曲線，未指定時沿用原有規則。"},
+        "at": {"$ref": "#/$defs/at"}, "basis": {"$ref": "#/$defs/basis"}, "routes": {"$ref": "#/$defs/routes"},
+        "level": {"description": "從此處起的相對力度。", "enum": ["pppp","ppp","pp","p","mp","mf","f","ff","fff","ffff"]},
+        "change": {"description": "從此處起漸強或漸弱。", "enum": ["louder","softer"]},
+        "until": {"$ref": "#/$defs/positive", "description": "漸變的終點刻度。"}
+      }
+    }
+  }
+}

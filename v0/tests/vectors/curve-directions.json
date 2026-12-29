@@ -1,0 +1,14 @@
+{
+  "tempos": [
+    {"at":["1",1,1],"quartersPerMinute":80,"basis":"practice",
+     "transition":{"until":"end","target":60,"meanTempoAt":0.7}}
+  ],
+  "rubato": [
+    {"at":["1",1,1],"until":"end","intensity":2,"basis":"directive"}
+  ],
+  "dynamics": [
+    {"at":["1",1,1],"routes":["high"],"level":"p","basis":"score"},
+    {"at":["1",1,1],"until":"end","routes":["high"],"basis":"score","change":"louder",
+     "curve":{"target":"f","curvature":0.3,"protraction":0.5,"subNoteDynamics":true,"basis":"directive"}}
+  ]
+}

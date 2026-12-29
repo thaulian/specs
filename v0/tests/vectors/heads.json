@@ -1,0 +1,29 @@
+{
+  "format": "thaulian.authoring/v0.6",
+  "song": {"title":"音頭練習","languages":["cmn"]},
+  "singing": {
+    "score": {
+      "scoreSha256": "05d1aa72907dd4e4aa5c450f74b829cc0d981bbd8813cfaa9bae71f5e7291fdf",
+      "language": "cmn", "ticksPerQuarter": 1,
+      "vocalParts": {
+        "A": {"basis":"score","notesFrom":{"part":"P","staff":1,"layer":1}},
+        "B": {"basis":"score","notesFrom":{"part":"P","staff":1,"layer":2}}
+      },
+      "instructions": [{
+        "about":"join","status":"confirmed","basis":"directive",
+        "on":{"part":"P","staff":1,"layer":1,"visits":"all"},
+        "entries":[{"id":"hold","at":["7",3],"value":true}]
+      }],
+      "choices": {
+        "endnote": {
+          "from":"9","until":"end","visits":"all","basis":"score","default":"upper",
+          "options":{
+            "upper":{"label":"高","routes":{"path":{"vocalPart":"A"}}},
+            "lower":{"label":"低","routes":{"path":{"vocalPart":"B"}}}
+          }
+        }
+      }
+    },
+    "routes":{"path":{"name":{"label":"練習"},"basis":"score","vocalPart":"A","textKinds":[{"syllables":4,"vocalise":false}]}}
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "演奏包清冊",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "id", "title", "scoreId", "vocalLinesSha256", "files"],
+  "$defs": {
+    "uuid": {"type": "string", "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(?![\\s\\S])"},
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
+  },
+  "properties": {
+    "format": {"description": "演奏包的格式識別字。", "const": "thaulian.performance-package/v0.2"},
+    "id": {"description": "這份演奏包的 UUID，以小寫標準格式表示。修訂同一包時沿用。", "$ref": "#/$defs/uuid"},
+    "title": {"description": "演奏包名稱。", "type": "string", "pattern": "\\S"},
+    "scoreId": {"description": "所用單曲資料包的編曲 UUID。", "$ref": "#/$defs/uuid"},
+    "vocalLinesSha256": {"description": "聲線 JSON 依 RFC 8785 正規化後的 SHA-256 摘要，以小寫十六進位表示。", "$ref": "#/$defs/digest"},
+    "files": {
+      "description": "以清冊以外的每個檔案在包內的完整路徑為鍵，值為解壓後原始位元組的 SHA-256 摘要，以小寫十六進位表示。",
+      "type": "object", "required": ["performances.json"],
+      "propertyNames": {"pattern": "^(performances\\.json|assets/[a-zA-Z0-9][a-zA-Z0-9_-]*\\.(mp3|m4a|flac|wav|opus))(?![\\s\\S])"},
+      "additionalProperties": {"$ref": "#/$defs/digest"}
+    }
+  }
+}

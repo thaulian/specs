@@ -1,0 +1,24 @@
+{
+  "format":"thaulian.practice/v0.2",
+  "locations":{"1-1-v1":{"1":0},"1-1-v2":{"1":3},"1-3-v1":{"1":9}},
+  "rates":[1],
+  "routes":[
+    {"id":"lead","label":"獨唱","phrases":[
+      {"id":"intro","at":"1-1-v1","cycle":1,"section":"Verse","measure":1,
+       "times":{"1":[0,5.1]},"words":[
+         {"text":"Oh","lang":"en","vocalise":false,"syllables":[{"text":"Oh","notes":2}],"notes":[{"1":[0.2,1]},{"1":[1,2]}]},
+         {"text":"listen","lang":"en","vocalise":false,"syllables":[{"text":"lis","notes":1},{"text":"ten","notes":1}],"notes":[{"1":[2,3]},{"1":[3,5]}]}
+       ]},
+      {"id":"return","at":"1-3-v1","cycle":1,"section":"Return","measure":3,"times":{"1":[9,11]},
+       "words":[{"text":"Again","lang":"en","vocalise":false,"syllables":[{"text":"A","notes":1},{"text":"gain","notes":1}],"notes":[{"1":[9,10]},{"1":[10,11]}]}]}
+    ]},
+    {"id":"response","label":"應答","phrases":[
+      {"id":"answer","times":{"1":[3,6]},"at":"1-1-v2","cycle":1,"section":"Verse","measure":1,
+       "words":[{"text":"Oh","lang":"zxx","vocalise":true,"notes":[{"1":[3,4]}]},
+                {"text":"Wait","lang":"en","vocalise":false,"syllables":[{"text":"Wait","notes":1}],"notes":[{"1":[4,6]}]}]},
+      {"id":"return","at":"1-3-v1","cycle":1,"section":"Return","measure":3,"times":{"1":[9,11]},
+       "words":[{"text":"Here","lang":"en","vocalise":false,"syllables":[{"text":"Here","notes":1}],"notes":[{"1":[9,11]}]}]}
+    ]}
+  ],
+  "accompaniment":[],"interludes":[],"scores":[]
+}

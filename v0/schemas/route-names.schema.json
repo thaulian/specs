@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thaulian.example/schemas/route-names-v0.json",
+  "title": "路線名稱檔",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "routes", "abbreviations"],
+  "properties": {
+    "format": {"description": "路線名稱的格式識別字。", "const": "thaulian.route-names/v0"},
+    "routes": {
+      "description": "依顯示順序排列的練唱路線，每條路線只列一次。",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "title": "路線名稱",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": {"description": "本曲練唱路線的識別碼。", "$ref": "#/$defs/text"},
+          "label": {"description": "這條練唱路線的顯示名稱。換部時仍沿用同一條路線。", "$ref": "#/$defs/text"},
+          "section": {"description": "路線所屬的聲區名稱。省略時未指定聲區。", "$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "abbreviations": {
+      "description": "以合稱為鍵，每個合稱對應至少兩條不同路線的 ID。同一組路線只用一個合稱。無合稱時填空物件。",
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/text"},
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 2,
+        "uniqueItems": true,
+        "items": {"$ref": "#/$defs/text"}
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]", "not": {"pattern": "[\\uD800-\\uDFFF]"}}}
+}

@@ -1,0 +1,128 @@
+{
+  "format": "thaulian.authoring/v0.7",
+  "song": {
+    "title": "拼音練習",
+    "languages": [
+      "cmn"
+    ]
+  },
+  "singing": {
+    "score": {
+      "scoreSha256": "9b7fc4637ecc3a238cf88a3e54e2b3082fe0b3c98034c5a24cb43229c175c9bb",
+      "ticksPerQuarter": 1,
+      "language": "cmn",
+      "order": [
+        {
+          "first": "1",
+          "last": "1",
+          "lyricPass": 1
+        },
+        {
+          "first": "1",
+          "last": "1",
+          "lyricPass": 1
+        }
+      ],
+      "vocalParts": {
+        "vocal-a": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1
+          },
+          "basis": "score"
+        },
+        "vocal-b": {
+          "notesFrom": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 2
+          },
+          "wordsFrom": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1
+          },
+          "basis": "score"
+        }
+      },
+      "instructions": [
+        {
+          "about": "text",
+          "routes": [
+            "high"
+          ],
+          "basis": "directive",
+          "status": "confirmed",
+          "on": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1,
+            "visits": [
+              2
+            ]
+          },
+          "entries": [
+            {
+              "at": [
+                "1",
+                1
+              ],
+              "id": "change-word",
+              "printed": "雨",
+              "value": "霧"
+            }
+          ]
+        },
+        {
+          "about": "reading",
+          "routes": [
+            "low"
+          ],
+          "basis": "directive",
+          "status": "confirmed",
+          "on": {
+            "part": "P1",
+            "staff": 1,
+            "layer": 1,
+            "visits": [
+              2
+            ]
+          },
+          "entries": [
+            {
+              "at": [
+                "1",
+                1
+              ],
+              "id": "specify-reading",
+              "value": "yǔ"
+            }
+          ]
+        }
+      ]
+    },
+    "routes": {
+      "high": {
+        "vocalPart": "vocal-a",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 2,
+            "vocalise": false
+          }
+        ]
+      },
+      "low": {
+        "vocalPart": "vocal-b",
+        "basis": "score",
+        "textKinds": [
+          {
+            "syllables": 2,
+            "vocalise": false
+          }
+        ]
+      }
+    }
+  }
+}

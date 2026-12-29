@@ -1,0 +1,10 @@
+{
+  "format": "thaulian.directions/v0.5",
+  "tempos": [{"at": 0, "quartersPerMinute": 60, "basis": "score"}],
+  "stretches": [{"at": 4, "kind": "ritardando", "spans": [[2, 3], [2, 4]], "basis": "practice"}],
+  "releases": [{"at": 6, "routes": ["solo"], "ticks": 1, "basis": "directive"}],
+  "dynamics": [
+    {"at": 0, "routes": ["solo"], "level": "p", "basis": "score"},
+    {"at": 0, "routes": ["solo"], "change": "louder", "until": 4, "basis": "directive"}
+  ]
+}

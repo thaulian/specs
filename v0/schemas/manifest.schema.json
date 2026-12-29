@@ -1,0 +1,26 @@
+{
+  "title": "單曲資料包清冊",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object", "additionalProperties": false,
+  "required": ["format", "id", "title", "files"],
+  "properties": {
+    "format": {"description": "單曲資料包的格式識別字。", "const": "thaulian.package/v0.8"},
+    "id": {"description": "這份編曲的 UUID，以小寫標準格式表示。修訂同一編曲時沿用。", "type": "string", "pattern": "^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}(?![\\s\\S])"},
+    "title": {"description": "曲名。", "type": "string", "pattern": "\\S"},
+    "files": {
+      "description": "以清冊以外的每個檔案在包內的完整路徑為鍵，值為解壓後原始位元組的 SHA-256 摘要，以小寫十六進位表示。有編訂稿時只收稿和所引的譜，省略可展開的檔案。無稿時須有聲線。",
+      "type": "object",
+      "oneOf": [
+        {"required": ["authoring.json"], "not": {"anyOf": [
+          {"required": ["vocal-lines.json"]}, {"required": ["directions.json"]}, {"required": ["practice-guide.json"]}
+        ]}},
+        {"required": ["vocal-lines.json"], "not": {"required": ["authoring.json"]}}
+      ],
+      "dependentRequired": {"authoring.json": ["score.musicxml"], "score.musicxml": ["authoring.json"]},
+      "if": {"not": {"propertyNames": {"not": {"pattern": "^scores/"}}}},
+      "then": {"required": ["score.musicxml", "authoring.json"]},
+      "propertyNames": {"pattern": "^(vocal-lines\\.json|authoring\\.json|score\\.musicxml|directions\\.json|practice-guide\\.json|performances\\.json|scores/[0-9a-f]{64}\\.musicxml|assets/[a-zA-Z0-9][a-zA-Z0-9_-]*\\.(pdf|mp3|m4a|flac|wav|opus))(?![\\s\\S])"},
+      "additionalProperties": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"}
+    }
+  }
+}

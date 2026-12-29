@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thaulian.example/schemas/song-v0.json",
+  "title": "曲名與語言檔",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "title",
+    "languages"
+  ],
+  "properties": {
+    "format": {
+      "description": "曲名與語言的格式識別字。",
+      "const": "thaulian.song/v0"
+    },
+    "title": {
+      "description": "曲名。",
+      "type": "string",
+      "pattern": "[^\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "not": {
+        "pattern": "[\\uD800-\\uDFFF]"
+      }
+    },
+    "languages": {
+      "description": "主要語言代碼，不重複、不分先後。未指定主要語言時填空陣列。無詞音節的 zxx 及其子標籤不列入。",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "not": {
+          "anyOf": [
+            {
+              "pattern": "[\\u0009-\\u000D\\u001C-\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]"
+            },
+            {
+              "pattern": "^[Zz][Xx][Xx](-|$)"
+            },
+            {
+              "pattern": "[\\uD800-\\uDFFF]"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

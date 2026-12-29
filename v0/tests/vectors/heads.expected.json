@@ -1,0 +1,198 @@
+[
+  {
+    "picks": {
+      "endnote": "upper"
+    },
+    "expected": {
+      "format": "thaulian.vocal-lines/v0.1",
+      "ticksPerQuarter": 1,
+      "measures": [
+        {
+          "source": "1",
+          "visit": 1,
+          "ticks": 1
+        },
+        {
+          "source": "2",
+          "visit": 1,
+          "ticks": 4
+        },
+        {
+          "source": "3",
+          "visit": 1,
+          "ticks": 1
+        }
+      ],
+      "vocalLines": {
+        "path": {
+          "groups": [
+            {
+              "at": 0,
+              "group": "A"
+            }
+          ],
+          "notes": [
+            {
+              "at": 0,
+              "pitch": 60,
+              "heads": [
+                {
+                  "ticks": 1
+                },
+                {
+                  "ticks": 1
+                }
+              ]
+            },
+            {
+              "at": 2,
+              "pitch": 62,
+              "ticks": 2,
+              "fall": {}
+            },
+            {
+              "at": 4,
+              "pitch": 64,
+              "ticks": 1
+            },
+            {
+              "at": 5,
+              "pitch": 65,
+              "heads": [
+                {
+                  "ticks": 1,
+                  "marks": [
+                    "staccato",
+                    {
+                      "other": "accent"
+                    },
+                    "scoop",
+                    {
+                      "other": "accent"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "syllables": [
+            {
+              "text": "風",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "過",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "青",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "山",
+              "lang": "cmn",
+              "notes": 1
+            }
+          ]
+        }
+      }
+    },
+    "vocalLinesSha256": "efae63327ee90c62e40195795b9ecfb7088d6fa9a835b4540abfde590fdb9f58"
+  },
+  {
+    "picks": {
+      "endnote": "lower"
+    },
+    "expected": {
+      "format": "thaulian.vocal-lines/v0.1",
+      "ticksPerQuarter": 1,
+      "measures": [
+        {
+          "source": "1",
+          "visit": 1,
+          "ticks": 1
+        },
+        {
+          "source": "2",
+          "visit": 1,
+          "ticks": 4
+        },
+        {
+          "source": "3",
+          "visit": 1,
+          "ticks": 1
+        }
+      ],
+      "vocalLines": {
+        "path": {
+          "groups": [
+            {
+              "at": 0,
+              "group": "A"
+            },
+            {
+              "at": 5,
+              "group": "B"
+            }
+          ],
+          "notes": [
+            {
+              "at": 0,
+              "pitch": 60,
+              "heads": [
+                {
+                  "ticks": 1
+                },
+                {
+                  "ticks": 1
+                }
+              ]
+            },
+            {
+              "at": 2,
+              "pitch": 62,
+              "ticks": 2,
+              "fall": {}
+            },
+            {
+              "at": 4,
+              "pitch": 64,
+              "ticks": 1
+            },
+            {
+              "at": 5,
+              "pitch": 57,
+              "ticks": 1
+            }
+          ],
+          "syllables": [
+            {
+              "text": "風",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "過",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "青",
+              "lang": "cmn",
+              "notes": 1
+            },
+            {
+              "text": "山",
+              "lang": "cmn",
+              "notes": 1
+            }
+          ]
+        }
+      }
+    },
+    "vocalLinesSha256": "59a71f027035e9356ad52f4e403dbcc102db76a06411ee27fd3220e22da53333"
+  }
+]

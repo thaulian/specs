@@ -1,0 +1,47 @@
+{
+  "title": "演奏對時檔",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,"required":["format","versions"],
+  "properties":{
+    "format":{"description":"演奏對時的格式識別字。","const":"thaulian.performances/v0"},
+    "versions":{"description":"以演奏代號為鍵，時間軸不同的演奏各列一筆。","$ref":"#/$defs/map","additionalProperties":{"$ref":"#/$defs/version"}}
+  },
+  "$defs":{
+    "text":{"type":"string","pattern":"\\S"},
+    "map":{"type":"object","minProperties":1,"propertyNames":{"$ref":"#/$defs/text"}},
+    "version":{
+      "title": "演奏版本",
+      "type":"object","additionalProperties":false,
+      "required":["label","duration","spans","mixes"],
+      "properties":{
+        "label":{"description":"演奏名稱。","$ref":"#/$defs/text"},
+        "duration":{"description":"這份演奏的錄音總長度，單位為秒。","type":"number","exclusiveMinimum":0},
+        "spans":{"description":"依錄音順序列出連續跟譜區間，每段至少兩個定位點。每點依序為展開後的譜面刻度與錄音秒數。無對時資料時填空陣列。","type":"array","items":{"type":"array","minItems":2,"items":{
+          "type":"array","minItems":2,"maxItems":2,
+          "prefixItems":[{"type":"integer","minimum":0},{"type":"number","minimum":0}]
+        }}},
+        "mixes":{"description":"以音源組代號為鍵，每組各自包含可同時播放的音軌。一次選用一組。","$ref":"#/$defs/map","additionalProperties":{
+          "title": "音源組",
+          "type":"object","additionalProperties":false,"required":["label","tracks"],
+          "properties":{
+            "label":{"description":"音源組名稱。","$ref":"#/$defs/text"},
+            "tracks":{"description":"以音軌代號為鍵，組內音軌共用同一錄音時間軸。","$ref":"#/$defs/map","additionalProperties":{"$ref":"#/$defs/track"}}
+          }
+        }}
+      }
+    },
+    "track":{
+      "title": "演奏音軌",
+      "type":"object","additionalProperties":false,
+      "required":["label","file","role","origin"],
+      "properties":{
+        "label":{"description":"音軌名稱。","$ref":"#/$defs/text"},
+        "file":{"description":"assets/ 裡的音檔名稱，不含目錄前綴。","type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_-]*\\.(mp3|m4a|flac|wav|opus)(?![\\s\\S])"},
+        "channels":{"description":"從 0 起算的解碼聲道索引。同組不得重複使用同一檔案的聲道。省略時控制整個檔案。","type":"array","uniqueItems":true,"minItems":1,"items":{"type":"integer","minimum":0}},
+        "origin":{"description":"音軌來源。recorded 為實錄，generated 為生成，separated 為估算分離，composite 為合製。","enum":["recorded","generated","separated","composite"]},
+        "role":{"description":"音軌內容。mix 為混合，vocals 為人聲，accompaniment 為器樂，other 為其他。","enum":["mix","vocals","accompaniment","other"]},
+        "routes":{"description":"人聲軌對應的聲線檔路線 ID。省略時不推定對應的路線。其他音軌不得填寫。","type":"array","minItems":1,"uniqueItems":true,"items":{"$ref":"#/$defs/text"}}
+      }
+    }
+  }
+}
